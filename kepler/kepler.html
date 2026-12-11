@@ -270,9 +270,9 @@ const HEAD_O=[[0,0],[0.8,-22],[2.5,-24],[3.6,-19],[4.8,-14],[6.4,-15],[7.6,-20],
 const ARM_O=[[0,0],[1.2,0],[2.2,-119],[3.8,-119],[4.8,-109],[6.4,-109],[7.5,0],[8.6,0]];
 function render(T){
   const t= T<W1? T : (T<W1+SH? W1 : T-SH);
-  $('fade').setAttribute('opacity',Math.max(1-seg(t,0,2),seg(t,54.3,55.5)));
+  $('fade').setAttribute('opacity',Math.max(1-seg(t,0,2),seg(t,54.3+ADD,55.5+ADD)));
   for(const s of stars){const ap=clamp((t-.2-s.d)/1.2,0,1);
-    s.el.setAttribute('opacity',(ap*s.base*(.72+.28*Math.sin(T*s.w+s.p))*(t<20.5||t>42.5?1:.15)).toFixed(3));}
+    s.el.setAttribute('opacity',(ap*s.base*(.72+.28*Math.sin(T*s.w+s.p))*(t<20.5||t>42.5+ADD?1:.15)).toFixed(3));}
 
   // ---- A
   const aOp=1-seg(t,19.8,21); $('sceneA').setAttribute('opacity',aOp);
@@ -310,29 +310,41 @@ function render(T){
 
   renderBC(t-5.5);
 }
-function renderBC(t){
+// Slower pace from the table on, with pauses to explain: [old start, old end, new duration].
+// A segment with old start = old end is a pause (the story holds, the candle and breathing go on).
+const SLOW=[[16.4,17.6,1.5],[17.6,26.4,17.6],[26.4,26.4,4],[26.4,27.2,1.6],[27.2,29.4,5.5],[29.4,29.4,3],
+  [29.4,30.6,3],[30.6,30.6,2],[30.6,31.2,1.5],[31.2,31.2,4],[31.2,32.4,2],[32.4,32.4,3],[32.4,33.6,2.4],[33.6,34.8,2.4],[34.8,34.8,5]];
+const ADD=SLOW.reduce((a,s)=>a+s[2],0)-(SLOW[SLOW.length-1][1]-SLOW[0][0]);
+function warp(tr){ if(tr<=SLOW[0][0]) return tr; let n=SLOW[0][0];
+  for(const [a,b,d] of SLOW){ if(tr<=n+d) return a+(b-a)*(tr-n)/d; n+=d; } return tr-ADD; }
+function unwarp(to){ if(to<=SLOW[0][0]) return to; let n=SLOW[0][0];
+  for(const [a,b,d] of SLOW){ if(b>a&&to<=b) return n+(to-a)/(b-a)*d; n+=d; } return to+ADD; }
+function renderBC(tr){
+  const t=warp(tr);
   // ---- B
   const bOp=seg(t,15.4,16.6)*(1-seg(t,36.4,37.6)); $('sceneB').setAttribute('opacity',bOp);
   // bougie qui raccourcit
   const ch=lerp(70,34,seg(t,16,36)); $('candle').setAttribute('y',740-ch); $('candle').setAttribute('height',ch);
-  const fy=740-ch, fl=1+.12*Math.sin(t*17)*Math.sin(t*7.3);
-  $('flame').setAttribute('d',`M800,${fy-4} Q${812},${fy-14} ${800+Math.sin(t*6)*3},${fy-4-30*fl} Q${788},${fy-14} 800,${fy-4}z`);
+  const fy=740-ch, fl=1+.12*Math.sin(tr*17)*Math.sin(tr*7.3);
+  $('flame').setAttribute('d',`M800,${fy-4} Q${812},${fy-14} ${800+Math.sin(tr*6)*3},${fy-4-30*fl} Q${788},${fy-14} 800,${fy-4}z`);
   $('wick').setAttribute('x1',800);$('wick').setAttribute('y1',fy);$('wick').setAttribute('x2',800);$('wick').setAttribute('y2',fy-6);
   $('candleGlow').setAttribute('cy',fy-10); $('candleGlow').setAttribute('r',500*fl);
   const nSheets=Math.floor(lerp(0,22,clamp((t-17)/(26-17),0,1)));
   sheets.forEach((s,i)=>s.setAttribute('opacity',i<nSheets?1:0));
   // Kepler qui écrit / se réjouit
   const writing=t<26.6;
-  let hB=writing?14+Math.sin(t*2.1)*2:lerp(14,-8,seg(t,26.6,27.6));
-  let aB=-46+(writing?5*Math.sin(t*15):0);
+  let hB=writing?14+Math.sin(tr*2.1)*2:lerp(14,-8,seg(t,26.6,27.6));
+  let aB=-46+(writing?5*Math.sin(tr*15):0);
   aB=lerp(aB,-20,seg(t,26.6,27.6));
   let bB=0;
-  const joy=seg(t,32.8,33.6);
-  aB=lerp(aB,-160,joy); bB=lerp(bB,150,joy); hB=lerp(hB,-14,joy);
-  const hop=t>33.6&&t<35.2?Math.abs(Math.sin((t-33.6)*Math.PI*1.9))*14:0;
-  pose('B',{x:420,y:GROUND-hop,lean:writing?6:lerp(6,0,seg(t,26.6,27.6)),arm:aB,armB:bB,head:hB,br:Math.sin(t*1.8)*1.2,
-    handF:['pinch','open',joy],handB:['grip','open',Math.max(.35,joy)]});
-  $('B_quill').setAttribute('opacity',1-joy);
+  const joy=seg(t,32.9,33.6);
+  const dh=tr-unwarp(33.6), HOP=3/1.9;
+  const wave=dh>0&&dh<HOP+0.4?Math.sin(dh*Math.PI*3.8)*9*clamp((HOP+0.4-dh)/0.4,0,1):0;
+  aB=lerp(aB,-132+wave,joy); bB=lerp(bB,128-wave,joy); hB=lerp(hB,-16,joy);
+  const hop=dh>0&&dh<HOP?Math.abs(Math.sin(dh*Math.PI*1.9))*14:0;
+  pose('B',{x:420,y:GROUND-hop,lean:writing?6:lerp(6,0,seg(t,26.6,27.6)),arm:aB,armB:bB,head:hB,br:Math.sin(tr*1.8)*1.2,
+    handF:['pinch','open',seg(t,32.6,32.9)],handB:['grip','open',Math.max(.35,joy)]});
+  $('B_quill').setAttribute('opacity',1-seg(t,32.6,32.9));
   // parchemin + tableau
   $('panel').setAttribute('opacity',seg(t,16.4,17.4));
   rows.forEach((cells,k)=>{const t0=17.6+k*1.45;
