@@ -1,6 +1,7 @@
 <!doctype html>
 <html><head><meta charset="utf-8">
 <style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}text{font-family:"DejaVu Serif",serif}</style>
+<script src="napier.js"></script>
 </head><body>
 <svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
 <defs>
@@ -105,33 +106,29 @@
 <g id="napier">
   <ellipse cx="-14" cy="-5" rx="16" ry="6" fill="#14121c"/><ellipse cx="16" cy="-5" rx="16" ry="6" fill="#14121c"/>
   <rect x="-22" y="-42" width="13" height="36" fill="#1b1923"/><rect x="6" y="-42" width="13" height="36" fill="#1b1923"/>
-  <path d="M-36,-196 L32,-196 Q50,-110 60,-36 Q0,-28 -62,-36 Q-50,-110 -36,-196 Z" fill="#3d2c55"/>
-  <path d="M22,-192 Q40,-110 48,-37 L57,-37 Q47,-110 31,-193 Z" fill="#57467a"/>
-  <circle cx="31" cy="-150" r="3" fill="#bc9f57"/><circle cx="37" cy="-118" r="3" fill="#bc9f57"/><circle cx="42" cy="-86" r="3" fill="#bc9f57"/>
-  <ellipse cx="2" cy="-192" rx="48" ry="15" fill="#f2ede1"/>
-  <circle id="head" cx="4" cy="-236" r="43" fill="#e7c29a"/>
-  <ellipse cx="-14" cy="-232" rx="9" ry="11" fill="#d3a77d"/>
-  <path d="M-40,-244 C-34,-290 38,-296 47,-252 C30,-272 -20,-274 -40,-244 Z" fill="#1a1820"/>
-  <circle cx="27" cy="-240" r="4.3" fill="#1c1b14"/>
-  <path id="brow" d="M14,-252 L36,-251" stroke="#6b5a48" stroke-width="4.5" stroke-linecap="round" fill="none"/>
-  <circle id="nose" cx="46" cy="-228" r="6" fill="#e7c29a"/>
-  <path d="M-8,-222 Q20,-206 54,-222 L50,-200 Q32,-150 18,-116 Q4,-160 -8,-222 Z" fill="#ccbda7"/>
-  <g stroke="#a99a84" stroke-width="2" fill="none"><path d="M14,-205 Q16,-170 18,-130"/><path d="M28,-206 Q26,-170 20,-135"/><path d="M38,-208 Q34,-185 30,-165"/></g>
-  <ellipse id="mouth" cx="36" cy="-213" rx="7" ry="1.5" fill="#5a1e1e"/>
+  <path d="M-36,-196 L32,-196 Q50,-110 60,-36 Q0,-28 -62,-36 Q-50,-110 -36,-196 Z" fill="#1c1a20"/>
+  <path d="M22,-192 Q40,-110 48,-37 L57,-37 Q47,-110 31,-193 Z" fill="#34303a"/>
+  <path d="M-30,-190 Q-44,-110 -54,-38 L-48,-38 Q-38,-110 -24,-190 Z" fill="#2a272f"/>
+  <g stroke="#2d2a33" stroke-width="2" fill="none"><path d="M-10,-180 Q-14,-110 -18,-40"/><path d="M8,-180 Q10,-110 12,-38"/></g>
+  <g id="ruffSlot"></g>
+  <g id="headSlot"></g>
+  <g id="redFace" opacity="0"></g>
+  <path id="brow" d="M14,-252 L36,-251" stroke="#3e332b" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+  <ellipse id="mouth" cx="42" cy="-203" rx="7" ry="1.5" fill="#4a1a1a"/>
   <!-- anger vein -->
   <g id="vein" opacity="0" stroke="#d8342c" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(40,-276)">
     <path d="M-10,-4 Q-4,-4 -4,-10"/><path d="M4,-10 Q4,-4 10,-4"/><path d="M10,4 Q4,4 4,10"/><path d="M-4,10 Q-4,4 -10,4"/>
   </g>
   <g id="steam"></g>
   <!-- arm -->
-  <path id="arm" d="" stroke="#3d2c55" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <path id="arm" d="" stroke="#232027" stroke-width="23" stroke-linecap="butt" stroke-linejoin="round" fill="none"/>
   <line id="cuff" stroke="#f0e9d9" stroke-width="25" stroke-linecap="butt"/>
   <g id="quill">
     <line x1="0" y1="8" x2="0" y2="-60" stroke="#8a7a60" stroke-width="2"/>
     <ellipse cx="0" cy="-32" rx="5" ry="26" fill="#f4efe4"/>
     <line x1="0" y1="-8" x2="0" y2="-56" stroke="#cfc6b2" stroke-width="1"/>
   </g>
-  <circle id="hand" r="10" fill="#e9c29b"/>
+  <g id="handSlot"></g>
   <text id="qmark" x="40" y="-300" font-size="44" font-weight="bold" fill="#ffd35a" text-anchor="middle" opacity="0">?!</text>
 </g>
 
@@ -259,6 +256,11 @@ const KEYS=[[0,...W],[6.95,...W],[7.15,...R],[8.5,...R],[8.75,...W],[9.25,...W],
 function armAt(t){ for(let i=0;i<KEYS.length-1;i++){ const a=KEYS[i],b=KEYS[i+1]; if(t<=b[0]){ const k=(b[0]-a[0])<0.35?clamp((t-a[0])/(b[0]-a[0])):ease((t-a[0])/(b[0]-a[0]));
   return [lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3],b[3],k),lerp(a[4],b[4],k)]; } } const l=KEYS[KEYS.length-1]; return l.slice(1); }
 
+// hand poses: [start time, pose]; each change blends over 0.12 s
+const HAND_TL=[[0,"pinch"],[8.6,"grip"],[9.85,"open"],[10.7,"pinch"],[13.95,"open"],[14.35,"fist"],[15.6,"open"]];
+function handPoseAt(t){ let i=0; while(i+1<HAND_TL.length&&t>=HAND_TL[i+1][0]) i++;
+  const cur=HAND_TL[i][1], prev=i>0?HAND_TL[i-1][1]:cur, k=i>0?clamp((t-HAND_TL[i][0])/0.12):1;
+  return [prev,cur,k]; }
 function angerAt(t){
   if(t<2.5) return 0; if(t<6.9) return 0.3*seg(t,2.5,6.9);
   if(t<7.2) return lerp(0.3,0.62,seg(t,6.9,7.2)); if(t<10.6) return lerp(0.62,0.72,seg(t,7.2,9));
@@ -270,6 +272,22 @@ function mixHex(a,b,k){ const pa=a.match(/\w\w/g).map(h=>parseInt(h,16)), pb=b.m
 function typed(str,k){ return str.slice(0,Math.round(str.length*clamp(k))); }
 function typedR(str,k){ const n=Math.round(str.length*clamp(k)); return n? str.slice(str.length-n):""; }
 const boardY=x=>684-(x-688)*56/214;
+// ---- Neper, after the 1616 portrait ----
+(function(){
+  const slot=document.getElementById("headSlot");
+  napierRuff(document.getElementById("ruffSlot"),2,-192,64,19);
+  const h=napierHead(slot,4,-236);
+  slot.insertBefore(document.getElementById("mouth"),h.front);
+  // red overlay for anger, same shape as the face and nose
+  // red overlay for anger, same shape as the face and nose, under the hair
+  const red=document.getElementById("redFace");
+  { const c=h.skin.cloneNode(); c.setAttribute("fill","#e2604a"); red.appendChild(c); }
+  h.back.insertBefore(red,h.skin.nextSibling);
+  // ear and nose go deeper red, each just over its own shape
+  [[h.ear,"#c8392c"],[h.nose,"#d9493a"]].forEach(([p,col])=>{ const c=p.cloneNode(); c.setAttribute("fill",col); c.setAttribute("class","redPart"); c.setAttribute("opacity",0);
+    p.parentNode.insertBefore(c,p.nextSibling); });
+  window.HAND=napierHand(document.getElementById("handSlot"));
+})();
 const NX=560, NY=985, SC=2;
 const toScreen=(x,y,dx=0)=>[NX+dx+x*SC, NY+y*SC];
 
@@ -290,7 +308,8 @@ function render(t){
   const ang=angerAt(t); const red=clamp((ang-0.45)/0.55);
   const shake= ang>0.85? 2.4*Math.sin(t*63)*((ang-0.85)/0.15):0;
   $("napier").setAttribute("transform",`translate(${(NX+shake).toFixed(2)},${NY}) scale(${SC})`);
-  $("head").setAttribute("fill",mixHex("e7c29a","e57a62",red)); $("nose").setAttribute("fill",mixHex("e7c29a","e57a62",red));
+  $("redFace").setAttribute("opacity",(0.7*red).toFixed(3));
+  document.querySelectorAll(".redPart").forEach(p=>p.setAttribute("opacity",Math.min(1,1.25*red).toFixed(3)));
   const bi=lerp(-252,-247-6*ang,1), bo=lerp(-251,-238,ang);
   $("brow").setAttribute("d",`M14,${(-252-4*ang).toFixed(1)} L36,${(-251+12*ang).toFixed(1)}`);
   const shout=(t>7.7&&t<9.2)||(t>15.4&&t<17.6)||(t>14.6&&t<15.0);
@@ -311,13 +330,19 @@ function render(t){
   const writing=(t>2.2&&t<6.95)||(t>11.0&&t<13.9);
   if(writing){ const fr=t>11?1.7:1; hx+=4*Math.sin(t*13*fr); hy+=1.6*Math.sin(t*29*fr); ex+=1.5*Math.sin(t*13*fr); }
   if(t>8.75&&t<9.25){ hx+=2.5*Math.sin(t*60); hy+=2.5*Math.cos(t*55); }
-  $("arm").setAttribute("d",`M6,-182 L${ex.toFixed(1)},${ey.toFixed(1)} L${hx.toFixed(1)},${hy.toFixed(1)}`);
   const cx1=lerp(ex,hx,.72), cy1=lerp(ey,hy,.72), cx2=lerp(ex,hx,.86), cy2=lerp(ey,hy,.86);
+  $("arm").setAttribute("d",`M6,-182 L${ex.toFixed(1)},${ey.toFixed(1)} L${cx2.toFixed(1)},${cy2.toFixed(1)}`);
   $("cuff").setAttribute("x1",cx1.toFixed(1)); $("cuff").setAttribute("y1",cy1.toFixed(1)); $("cuff").setAttribute("x2",cx2.toFixed(1)); $("cuff").setAttribute("y2",cy2.toFixed(1));
-  $("hand").setAttribute("cx",hx.toFixed(1)); $("hand").setAttribute("cy",hy.toFixed(1)); $("hand").setAttribute("r", t>14.2&&t<15.6? 12:10);
+  // hand: wrist at the cuff, along the forearm, posed according to the action
+  const hang=Math.atan2(hy-ey,hx-ex)*180/Math.PI;
+  const [pa,pb,pk]=handPoseAt(t);
+  HAND.set(pa,pb,pk);
+  $("handSlot").setAttribute("transform",`translate(${cx2.toFixed(1)},${cy2.toFixed(1)}) rotate(${hang.toFixed(1)}) scale(0.95)`);
+  // the quill sits between thumb and index
+  const ar=hang*Math.PI/180, qx=cx2+(21*Math.cos(ar)+6.5*Math.sin(ar))*0.95, qy=cy2+(21*Math.sin(ar)-6.5*Math.cos(ar))*0.95;
   const hasQuill = !(t>8.6&&t<10.7) && t<13.95;
   $("quill").setAttribute("opacity", hasQuill?1:0);
-  $("quill").setAttribute("transform",`translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${(30+ (writing?6*Math.sin(t*13):0)).toFixed(1)})`);
+  $("quill").setAttribute("transform",`translate(${qx.toFixed(1)},${qy.toFixed(1)}) rotate(${(30+ (writing?6*Math.sin(t*13):0)).toFixed(1)})`);
   $("quillDown").setAttribute("opacity", t>=13.95?1:0);
 
   // paper on the lectern
