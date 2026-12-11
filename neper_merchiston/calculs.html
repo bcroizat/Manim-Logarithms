@@ -1,0 +1,396 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}text{font-family:"DejaVu Serif",serif}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <radialGradient id="candleGlow" cx="876" cy="560" r="760" gradientUnits="userSpaceOnUse">
+    <stop offset="0" stop-color="#ffc06a" stop-opacity=".42"/>
+    <stop offset=".35" stop-color="#ff9e3a" stop-opacity=".14"/>
+    <stop offset="1" stop-color="#ff9e3a" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="flameG" cx="50%" cy="70%" r="60%">
+    <stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff8a1e"/>
+  </radialGradient>
+  <radialGradient id="flameHalo"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".6"/><stop offset="1" stop-color="#ffb54a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="vign" cx="50%" cy="50%" r="75%"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".85"/></radialGradient>
+  <radialGradient id="moonG" cx="40%" cy="38%" r="65%"><stop offset="0" stop-color="#fbf6e2"/><stop offset="1" stop-color="#d9cfae"/></radialGradient>
+  <radialGradient id="moonHalo"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+  <linearGradient id="parch" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#f3e7c6"/><stop offset=".6" stop-color="#ead9ae"/><stop offset="1" stop-color="#d9c28e"/>
+  </linearGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4f2a"/><stop offset="1" stop-color="#4a2e17"/></linearGradient>
+  <filter id="soft"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="glowF" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="insetClip"><rect x="1060" y="110" width="800" height="790" rx="10"/></clipPath>
+  <clipPath id="winClip"><path d="M150,460 L150,250 A110,110 0 0 1 370,250 L370,460 Z"/></clipPath>
+</defs>
+
+<!-- ===== Room ===== -->
+<rect width="1920" height="1080" fill="#151c2a"/>
+<g id="stones"></g>
+<!-- window -->
+<g>
+  <g clip-path="url(#winClip)">
+    <rect x="140" y="130" width="240" height="340" fill="#040914"/>
+    <g id="winStars"></g>
+    <circle cx="300" cy="235" r="70" fill="url(#moonHalo)"/>
+    <circle cx="300" cy="235" r="34" fill="url(#moonG)"/>
+    <circle cx="290" cy="226" r="6" fill="#cbbf9c" opacity=".7"/><circle cx="312" cy="246" r="8" fill="#cbbf9c" opacity=".6"/><circle cx="296" cy="252" r="4" fill="#cbbf9c" opacity=".6"/>
+  </g>
+  <path d="M150,460 L150,250 A110,110 0 0 1 370,250 L370,460 Z" fill="none" stroke="#2c3546" stroke-width="22"/>
+  <line x1="260" y1="142" x2="260" y2="460" stroke="#2c3546" stroke-width="10"/>
+  <line x1="150" y1="330" x2="370" y2="330" stroke="#2c3546" stroke-width="10"/>
+  <rect x="128" y="458" width="264" height="20" fill="#323c4f"/>
+</g>
+<!-- floor -->
+<rect x="0" y="985" width="1920" height="95" fill="#24180f"/>
+<g stroke="#1a110a" stroke-width="3">
+  <line x1="0" y1="1012" x2="1920" y2="1012"/><line x1="0" y1="1045" x2="1920" y2="1045"/>
+  <line x1="300" y1="985" x2="300" y2="1012"/><line x1="900" y1="985" x2="900" y2="1012"/><line x1="1500" y1="985" x2="1500" y2="1012"/>
+  <line x1="600" y1="1012" x2="600" y2="1045"/><line x1="1200" y1="1012" x2="1200" y2="1045"/><line x1="1750" y1="1012" x2="1750" y2="1045"/>
+</g>
+<rect x="0" y="978" width="1920" height="8" fill="#0e131c"/>
+<!-- books on the floor -->
+<g>
+  <rect x="200" y="950" width="150" height="35" rx="3" fill="#5b2a2a"/><rect x="200" y="950" width="150" height="6" fill="#7a3a36"/>
+  <rect x="215" y="920" width="125" height="30" rx="3" fill="#2e4a3a"/><rect x="215" y="920" width="125" height="5" fill="#3f6250"/>
+  <rect x="208" y="894" width="135" height="26" rx="3" fill="#6b5226"/><rect x="208" y="894" width="135" height="5" fill="#8a6b33"/>
+</g>
+
+<!-- candle glow on walls -->
+<rect id="glow" width="1920" height="1080" fill="url(#candleGlow)"/>
+
+<!-- crumpled sheets already on the floor -->
+<g id="floorBalls"></g>
+
+<!-- ===== Lectern ===== -->
+<g id="lectern">
+  <rect x="790" y="650" width="22" height="325" fill="#4a2e17"/>
+  <rect x="740" y="965" width="122" height="20" rx="4" fill="#3d2513"/>
+  <polygon points="688,684 902,628 904,642 690,698" fill="url(#wood)"/>
+  <polygon points="688,684 902,628 902,632 688,688" fill="#9a6a3c"/>
+  <polygon id="paper" points="700,679 830,645 831,639 701,673" fill="#efe2bf"/>
+  <!-- inkwell -->
+  <ellipse cx="850" cy="630" rx="12" ry="5" fill="#111"/><rect x="840" y="614" width="20" height="16" rx="4" fill="#1d1d24"/>
+  <!-- candle -->
+  <ellipse cx="884" cy="628" rx="22" ry="6" fill="#8a6b33"/>
+  <rect x="876" y="566" width="16" height="62" rx="3" fill="#efe6cf"/>
+  <line x1="884" y1="566" x2="884" y2="556" stroke="#222" stroke-width="2"/>
+  <circle id="flameHalo" cx="884" cy="540" r="60" fill="url(#flameHalo)"/>
+  <path id="flame" d="M0,0 C-9,-6 -8,-22 0,-36 C8,-22 9,-6 0,0 Z" fill="url(#flameG)"/>
+  <!-- quill lying on the lectern after it is dropped -->
+  <g id="quillDown" opacity="0" transform="translate(760,660) rotate(-104)">
+    <line x1="0" y1="8" x2="0" y2="-60" stroke="#8a7a60" stroke-width="2"/>
+    <ellipse cx="0" cy="-32" rx="5" ry="26" fill="#f4efe4"/>
+  </g>
+</g>
+
+<!-- zoom connectors + inset -->
+<g id="connectors" stroke="#e0b860" stroke-width="2" stroke-dasharray="8 8" opacity="0">
+  <line id="c1" x1="770" y1="653" x2="1060" y2="120"/>
+  <line id="c2" x1="770" y1="653" x2="1060" y2="890"/>
+</g>
+<g id="inset" opacity="0">
+  <rect x="1048" y="98" width="824" height="814" rx="16" fill="#000" opacity=".45" filter="url(#soft)"/>
+  <rect x="1060" y="110" width="800" height="790" rx="10" fill="url(#parch)"/>
+  <g clip-path="url(#insetClip)" id="insetContent">
+    <g id="page1"></g>
+    <g id="page2"></g>
+  </g>
+  <rect x="1060" y="110" width="800" height="790" rx="10" fill="none" stroke="#c79a3e" stroke-width="7"/>
+</g>
+
+<!-- ===== Napier ===== -->
+<g id="napier">
+  <ellipse cx="-14" cy="-5" rx="16" ry="6" fill="#14121c"/><ellipse cx="16" cy="-5" rx="16" ry="6" fill="#14121c"/>
+  <rect x="-22" y="-42" width="13" height="36" fill="#1b1923"/><rect x="6" y="-42" width="13" height="36" fill="#1b1923"/>
+  <path d="M-36,-196 L32,-196 Q50,-110 60,-36 Q0,-28 -62,-36 Q-50,-110 -36,-196 Z" fill="#3d2c55"/>
+  <path d="M22,-192 Q40,-110 48,-37 L57,-37 Q47,-110 31,-193 Z" fill="#57467a"/>
+  <circle cx="31" cy="-150" r="3" fill="#bc9f57"/><circle cx="37" cy="-118" r="3" fill="#bc9f57"/><circle cx="42" cy="-86" r="3" fill="#bc9f57"/>
+  <ellipse cx="2" cy="-192" rx="48" ry="15" fill="#f2ede1"/>
+  <circle id="head" cx="4" cy="-236" r="43" fill="#e7c29a"/>
+  <ellipse cx="-14" cy="-232" rx="9" ry="11" fill="#d3a77d"/>
+  <path d="M-40,-244 C-34,-290 38,-296 47,-252 C30,-272 -20,-274 -40,-244 Z" fill="#1a1820"/>
+  <circle cx="27" cy="-240" r="4.3" fill="#1c1b14"/>
+  <path id="brow" d="M14,-252 L36,-251" stroke="#6b5a48" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+  <circle id="nose" cx="46" cy="-228" r="6" fill="#e7c29a"/>
+  <path d="M-8,-222 Q20,-206 54,-222 L50,-200 Q32,-150 18,-116 Q4,-160 -8,-222 Z" fill="#ccbda7"/>
+  <g stroke="#a99a84" stroke-width="2" fill="none"><path d="M14,-205 Q16,-170 18,-130"/><path d="M28,-206 Q26,-170 20,-135"/><path d="M38,-208 Q34,-185 30,-165"/></g>
+  <ellipse id="mouth" cx="36" cy="-213" rx="7" ry="1.5" fill="#5a1e1e"/>
+  <!-- anger vein -->
+  <g id="vein" opacity="0" stroke="#d8342c" stroke-width="4" fill="none" stroke-linecap="round" transform="translate(40,-276)">
+    <path d="M-10,-4 Q-4,-4 -4,-10"/><path d="M4,-10 Q4,-4 10,-4"/><path d="M10,4 Q4,4 4,10"/><path d="M-4,10 Q-4,4 -10,4"/>
+  </g>
+  <g id="steam"></g>
+  <!-- arm -->
+  <path id="arm" d="" stroke="#3d2c55" stroke-width="23" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+  <line id="cuff" stroke="#f0e9d9" stroke-width="25" stroke-linecap="butt"/>
+  <g id="quill">
+    <line x1="0" y1="8" x2="0" y2="-60" stroke="#8a7a60" stroke-width="2"/>
+    <ellipse cx="0" cy="-32" rx="5" ry="26" fill="#f4efe4"/>
+    <line x1="0" y1="-8" x2="0" y2="-56" stroke="#cfc6b2" stroke-width="1"/>
+  </g>
+  <circle id="hand" r="10" fill="#e9c29b"/>
+  <text id="qmark" x="40" y="-300" font-size="44" font-weight="bold" fill="#ffd35a" text-anchor="middle" opacity="0">?!</text>
+</g>
+
+<!-- ball in hand / thrown ball / flying sheets -->
+<g id="ballLayer"></g>
+<g id="sheets"></g>
+<g id="impact" stroke="#ffd35a" stroke-width="5" stroke-linecap="round" opacity="0"></g>
+
+<!-- numbers swirling around his head -->
+<g id="swirl" filter="url(#glowF)"></g>
+
+<!-- speech bubbles -->
+<g id="bubble1" opacity="0" display="none">
+  <path d="M340,250 h420 a18,18 0 0 1 18,18 v52 a18,18 0 0 1 -18,18 h-180 l-50,62 l6,-62 h-196 a18,18 0 0 1 -18,-18 v-52 a18,18 0 0 1 18,-18 z" fill="#fbf6e8" stroke="#2b1d10" stroke-width="3"/>
+  <text x="550" y="308" font-size="40" font-weight="bold" fill="#2b1d10" text-anchor="middle">Encore une erreur !</text>
+</g>
+<g id="bubble2" opacity="0" display="none">
+  <path d="M300,190 h520 a18,18 0 0 1 18,18 v118 a18,18 0 0 1 -18,18 h-230 l-46,64 l2,-64 h-246 a18,18 0 0 1 -18,-18 v-118 a18,18 0 0 1 18,-18 z" fill="#fbf6e8" stroke="#2b1d10" stroke-width="3"/>
+  <text x="560" y="257" font-size="40" font-weight="bold" fill="#2b1d10" text-anchor="middle">Ces nombres sont</text>
+  <text x="560" y="310" font-size="40" font-weight="bold" fill="#2b1d10" text-anchor="middle">bien trop grands !</text>
+</g>
+
+<rect width="1920" height="1080" fill="url(#vign)"/>
+<rect id="fade" width="1920" height="1080" fill="#000" opacity="1"/>
+</svg>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+const $ = id => document.getElementById(id);
+function el(tag, attrs, parent){ const e=document.createElementNS(NS,tag); for(const k in attrs) e.setAttribute(k,attrs[k]); if(parent) parent.appendChild(e); return e; }
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const ease=x=>{x=clamp(x);return x*x*(3-2*x);};
+const lerp=(a,b,k)=>a+(b-a)*k;
+const seg=(t,a,b)=>clamp((t-a)/(b-a));
+let seed=11; const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+
+// ---- stone wall ----
+(function(){
+  const g=$("stones"); let y=0, row=0;
+  while(y<985){ const h=70; let x=-(row%2)*60;
+    while(x<1920){ const w=110+rnd()*70; const c=["#18202f","#1a2233","#161e2c","#1c2436"][Math.floor(rnd()*4)];
+      el("rect",{x:x+3,y:y+3,width:w-6,height:h-6,rx:6,fill:c},g); x+=w; }
+    y+=h; row++; }
+  const ws=$("winStars"); for(let i=0;i<40;i++) el("circle",{cx:150+rnd()*220,cy:140+rnd()*320,r:0.8+rnd()*1.6,fill:"#fff",opacity:.5+rnd()*.5},ws);
+})();
+
+// ---- crumpled ball shape ----
+function ballShape(r, parent, s){
+  const g=el("g",{},parent); let d=""; seed=s;
+  for(let i=0;i<11;i++){ const a=i/11*Math.PI*2, rr=r*(0.78+rnd()*0.32); d+=(i?"L":"M")+(Math.cos(a)*rr).toFixed(1)+","+(Math.sin(a)*rr).toFixed(1); }
+  el("path",{d:d+"Z",fill:"#e9dcb8",stroke:"#b8a679","stroke-width":2},g);
+  for(let i=0;i<4;i++){ const a=rnd()*6.28; el("path",{d:`M${(Math.cos(a)*r*.6).toFixed(1)},${(Math.sin(a)*r*.6).toFixed(1)} L${(rnd()*r*.4-r*.2).toFixed(1)},${(rnd()*r*.4-r*.2).toFixed(1)}`,stroke:"#b8a679","stroke-width":1.5},g); }
+  return g;
+}
+[[700,968,3],[935,972,5],[1015,966,9],[640,974,13]].forEach(([x,y,s])=>{ const b=ballShape(17,$("floorBalls"),s); b.setAttribute("transform",`translate(${x},${y})`); });
+const handBall=ballShape(15,$("ballLayer"),21); handBall.setAttribute("opacity",0);
+
+// ---- page 1: long multiplication ----
+const p1=$("page1"); const INK="#3a2510", RED="#c62a22";
+const X=1700, FS=44;
+const hdr=el("text",{x:1110,y:200,"font-size":40,"font-style":"italic",fill:INK},p1);
+const HDR="4 718 293 × 3 659 847 = ?";
+const sub=el("text",{x:1110,y:245,"font-size":26,"font-style":"italic",fill:"#6b5132"},p1);
+const SUB="";
+const A="4718293", B="3659847";
+const tA=el("text",{x:X,y:300,"font-size":FS,fill:INK,"text-anchor":"end"},p1);
+const tB=el("text",{x:X,y:355,"font-size":FS,fill:INK,"text-anchor":"end"},p1);
+const tX=el("text",{x:X-8*27.5,y:355,"font-size":FS,fill:INK,"text-anchor":"end"},p1);
+const rule1=el("line",{x1:X,y1:375,x2:X,y2:375,stroke:INK,"stroke-width":3},p1);
+// partial products (digits of B from the right): 9,9,2,7,3,3,7 ; row 3 written wrong
+const rowsTrue=["33028051","18873172","37746344","42464637","23591465","28309758","14154879"];
+const rowsShown=rowsTrue.slice(); rowsShown[3]="42646437";
+let DW=27.5;
+const rows=rowsShown.map((r,i)=>el("text",{x:X-i*DW,y:420+i*50,"font-size":FS,fill:INK,"text-anchor":"end"},p1));
+{ const m=el("text",{x:0,y:-100,"font-size":FS},p1); m.textContent="0000000000"; DW=m.getComputedTextLength()/10; m.remove();
+  rows.forEach((r,i)=>r.setAttribute("x",X-i*DW)); tX.setAttribute("x",X-8*DW); }
+const rule2=el("line",{x1:X,y1:775,x2:X,y2:775,stroke:INK,"stroke-width":3},p1);
+const SUM="17268230481171";
+const tSum=el("text",{x:X,y:830,"font-size":FS,fill:INK,"text-anchor":"end"},p1);
+const errCircle=el("ellipse",{rx:46,ry:30,fill:"none",stroke:RED,"stroke-width":5,opacity:0},p1);
+const cross1=el("line",{x1:1150,y1:180,x2:1790,y2:860,stroke:RED,"stroke-width":12,"stroke-linecap":"round"},p1);
+const cross2=el("line",{x1:1790,y1:180,x2:1150,y2:860,stroke:RED,"stroke-width":12,"stroke-linecap":"round"},p1);
+
+// ---- page 2: chaos of huge numbers ----
+const p2=$("page2"); p2.setAttribute("opacity",0);
+const hdr2=el("text",{x:1100,y:185,"font-size":38,"font-style":"italic",fill:INK},p2);
+const HDR2="Puissances de 1357";
+const SUPS={"2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹","10":"¹⁰"};
+const sp=n=>n.replace(/\B(?=(\d{3})+(?!\d))/g," ");
+const POW=[["2","1841449"],["3","2498846293"],["4","3390934419601"],["5","4601498070398557",1],["5","4601498007398557"],
+  ["6","6244232796039841849"],["7","8473423904226065389093"],["8","11498436238304770732999201",1],["8","11498436238034770732999201"],
+  ["9","15603377975013183884679915757"],["10","21173783912092890531510645682249"]];
+const chaos=[]; const NP=POW.length;
+POW.forEach(([k,v,bad],i)=>{
+  const y=245+i*52, fs=36;
+  const g=el("g",{transform:`translate(1100,${y}) rotate(${((i*37)%5-2)*0.5})`},p2);
+  const t=el("text",{x:0,y:0,"font-size":fs,fill:INK},g);
+  const ln = bad? el("line",{x1:-6,y1:-fs*.32,x2:-6,y2:-fs*.32,stroke:RED,"stroke-width":4,"stroke-linecap":"round"},g):null;
+  chaos.push({s:"1357"+SUPS[k]+" = "+sp(v),t,ln,fs,start:11.3+2.3*Math.sqrt(i/NP),dur:0.2+0.02*v.length});
+});
+const last=el("text",{x:1100,y:245+NP*52+40,"font-size":40,"font-weight":"bold",fill:RED},p2);
+const faux=[]; [3,7].forEach(i=>{ const c=chaos[i]; const y=245+i*52;
+  const t=el("text",{x:1084,y:y+2,"font-size":34,"font-weight":"bold",fill:RED,"text-anchor":"middle",opacity:0},p2); t.textContent="✗"; faux.push({t,start:c.start+c.dur+0.2}); });
+const blots=[]; [[1600,560,16],[1780,300,11],[1250,860,10]].forEach(([x,y,r],i)=>blots.push({c:el("circle",{cx:x,cy:y,r:0,fill:INK,opacity:.85},p2),r,start:12.4+i*0.55}));
+
+// ---- swirling numbers ----
+const SW=["1357⁹","4 718 293 × 3 659 847","× 1357","17 268 230 481 171","1357¹⁰","8 473 423 904 226 065","² ³ ⁴ ⁵ …","= ???"];
+const swirl=SW.map((s,i)=>{ const t=el("text",{"font-size":30,fill:"#ffe6a8","text-anchor":"middle",opacity:0},$("swirl")); t.textContent=s; return t; });
+
+// ---- steam puffs ----
+const puffs=[]; for(let i=0;i<6;i++) puffs.push(el("circle",{r:0,fill:"#e8e8f0",opacity:0},$("steam")));
+
+// ---- flying sheets ----
+const sheets=[]; seed=5;
+for(let i=0;i<4;i++){ const g=el("g",{opacity:0},$("sheets")); el("rect",{x:-22,y:-28,width:44,height:56,rx:3,fill:"#efe2bf",stroke:"#b8a679","stroke-width":1.5},g);
+  for(let k=0;k<4;k++) el("line",{x1:-14,y1:-16+k*10,x2:10-rnd()*10,y2:-16+k*10,stroke:"#7a6040","stroke-width":2},g);
+  sheets.push({g,x0:760+i*30,vx:(i-1.5)*170+rnd()*60,vy:-520-rnd()*200,spin:(rnd()-.5)*500,ph:rnd()*6}); }
+const impactG=$("impact"); for(let i=0;i<7;i++){ const a=-Math.PI*(0.1+i*0.8/6); el("line",{x1:Math.cos(a)*30,y1:Math.sin(a)*30,x2:Math.cos(a)*62,y2:Math.sin(a)*62},impactG); }
+
+// ---- arm keyframes (Napier local coords): [t, Ex,Ey,Hx,Hy] ----
+const W=[40,-148,74,-160], R=[34,-140,62,-150];
+const KEYS=[[0,...W],[6.95,...W],[7.15,...R],[8.5,...R],[8.75,...W],[9.25,...W],[9.55,62,-205,76,-290],[9.85,58,-196,112,-212],
+  [10.3,...R],[10.8,...W],[13.9,...W],[14.4,62,-205,80,-292],[14.62,62,-208,80,-298],[14.8,52,-172,84,-160],[15.5,52,-172,84,-160],
+  [15.95,62,-200,46,-240],[18.5,62,-200,46,-240]];
+function armAt(t){ for(let i=0;i<KEYS.length-1;i++){ const a=KEYS[i],b=KEYS[i+1]; if(t<=b[0]){ const k=(b[0]-a[0])<0.35?clamp((t-a[0])/(b[0]-a[0])):ease((t-a[0])/(b[0]-a[0]));
+  return [lerp(a[1],b[1],k),lerp(a[2],b[2],k),lerp(a[3],b[3],k),lerp(a[4],b[4],k)]; } } const l=KEYS[KEYS.length-1]; return l.slice(1); }
+
+function angerAt(t){
+  if(t<2.5) return 0; if(t<6.9) return 0.3*seg(t,2.5,6.9);
+  if(t<7.2) return lerp(0.3,0.62,seg(t,6.9,7.2)); if(t<10.6) return lerp(0.62,0.72,seg(t,7.2,9));
+  if(t<11) return lerp(0.72,0.6,seg(t,10.6,11)); if(t<13.8) return lerp(0.6,1,seg(t,11,13.8));
+  if(t<16) return 1; return lerp(1,0.85,seg(t,16,17));
+}
+function mixHex(a,b,k){ const pa=a.match(/\w\w/g).map(h=>parseInt(h,16)), pb=b.match(/\w\w/g).map(h=>parseInt(h,16));
+  return "#"+pa.map((v,i)=>Math.round(lerp(v,pb[i],k)).toString(16).padStart(2,"0")).join(""); }
+function typed(str,k){ return str.slice(0,Math.round(str.length*clamp(k))); }
+function typedR(str,k){ const n=Math.round(str.length*clamp(k)); return n? str.slice(str.length-n):""; }
+const boardY=x=>684-(x-688)*56/214;
+const NX=560, NY=985, SC=2;
+const toScreen=(x,y,dx=0)=>[NX+dx+x*SC, NY+y*SC];
+
+function render(t){
+  // fades
+  $("fade").setAttribute("opacity", Math.max(1-ease(t/1.0), ease((t-17.0)/1.0)));
+
+  // candle flicker (+ flare at the slam)
+  const flare=t>14.8? 1+0.9*Math.exp(-(t-14.8)*4):1;
+  const fl=1+0.06*Math.sin(t*23)+0.04*Math.sin(t*37+1);
+  const lshake=t>14.8? 5*Math.exp(-(t-14.8)*6)*Math.sin((t-14.8)*70):0;
+  $("lectern").setAttribute("transform",`translate(0,${lshake.toFixed(2)})`);
+  $("flame").setAttribute("transform",`translate(884,${556}) scale(${(fl*flare*0.9).toFixed(3)},${(fl*flare*(1+0.05*Math.sin(t*17))).toFixed(3)}) skewX(${(4*Math.sin(t*5)).toFixed(2)})`);
+  $("flameHalo").setAttribute("r",(60*fl*flare).toFixed(1));
+  $("glow").setAttribute("opacity",(0.92+0.08*Math.sin(t*19)*Math.sin(t*7)+0.3*(flare-1)).toFixed(3));
+
+  // anger / face
+  const ang=angerAt(t); const red=clamp((ang-0.45)/0.55);
+  const shake= ang>0.85? 2.4*Math.sin(t*63)*((ang-0.85)/0.15):0;
+  $("napier").setAttribute("transform",`translate(${(NX+shake).toFixed(2)},${NY}) scale(${SC})`);
+  $("head").setAttribute("fill",mixHex("e7c29a","e57a62",red)); $("nose").setAttribute("fill",mixHex("e7c29a","e57a62",red));
+  const bi=lerp(-252,-247-6*ang,1), bo=lerp(-251,-238,ang);
+  $("brow").setAttribute("d",`M14,${(-252-4*ang).toFixed(1)} L36,${(-251+12*ang).toFixed(1)}`);
+  const shout=(t>7.7&&t<9.2)||(t>15.4&&t<17.6)||(t>14.6&&t<15.0);
+  $("mouth").setAttribute("ry", shout? (6+2*Math.sin(t*20)).toFixed(1): (1.5).toString());
+  $("mouth").setAttribute("rx", shout? 9: 7);
+  $("vein").setAttribute("opacity", clamp((ang-0.6)/0.2).toFixed(2));
+  $("vein").setAttribute("transform",`translate(40,-276) scale(${(1+0.15*Math.sin(t*14)*(ang>0.6)).toFixed(3)})`);
+  // steam
+  puffs.forEach((p,i)=>{ const on=clamp((ang-0.85)/0.15); const ph=((t*1.1+i/6)%1);
+    p.setAttribute("cx",(i%2? 14+ph*24: -6-ph*24).toFixed(1)); p.setAttribute("cy",(-282-ph*60).toFixed(1));
+    p.setAttribute("r",(5+ph*12).toFixed(1)); p.setAttribute("opacity",(on*0.75*(1-ph)).toFixed(3)); });
+  // ?!
+  $("qmark").setAttribute("opacity",(seg(t,6.95,7.1)*(1-seg(t,7.6,7.8))).toFixed(2));
+  $("qmark").setAttribute("transform",`translate(0,${(-6*Math.sin(seg(t,6.95,7.2)*Math.PI)).toFixed(1)})`);
+
+  // arm
+  let [ex,ey,hx,hy]=armAt(t);
+  const writing=(t>2.2&&t<6.95)||(t>11.0&&t<13.9);
+  if(writing){ const fr=t>11?1.7:1; hx+=4*Math.sin(t*13*fr); hy+=1.6*Math.sin(t*29*fr); ex+=1.5*Math.sin(t*13*fr); }
+  if(t>8.75&&t<9.25){ hx+=2.5*Math.sin(t*60); hy+=2.5*Math.cos(t*55); }
+  $("arm").setAttribute("d",`M6,-182 L${ex.toFixed(1)},${ey.toFixed(1)} L${hx.toFixed(1)},${hy.toFixed(1)}`);
+  const cx1=lerp(ex,hx,.72), cy1=lerp(ey,hy,.72), cx2=lerp(ex,hx,.86), cy2=lerp(ey,hy,.86);
+  $("cuff").setAttribute("x1",cx1.toFixed(1)); $("cuff").setAttribute("y1",cy1.toFixed(1)); $("cuff").setAttribute("x2",cx2.toFixed(1)); $("cuff").setAttribute("y2",cy2.toFixed(1));
+  $("hand").setAttribute("cx",hx.toFixed(1)); $("hand").setAttribute("cy",hy.toFixed(1)); $("hand").setAttribute("r", t>14.2&&t<15.6? 12:10);
+  const hasQuill = !(t>8.6&&t<10.7) && t<13.95;
+  $("quill").setAttribute("opacity", hasQuill?1:0);
+  $("quill").setAttribute("transform",`translate(${hx.toFixed(1)},${hy.toFixed(1)}) rotate(${(30+ (writing?6*Math.sin(t*13):0)).toFixed(1)})`);
+  $("quillDown").setAttribute("opacity", t>=13.95?1:0);
+
+  // paper on the lectern
+  $("paper").setAttribute("opacity", (t>9.2&&t<10.6)?0:1);
+
+  // ---- inset ----
+  const P=[770,653];
+  let insetOp=0, s=1, rot=0;
+  if(t<9.3){ insetOp=ease(seg(t,1.0,1.6)); if(t>8.75){ const k=seg(t,8.75,9.3); s=lerp(1,0.03,k*k); rot=-30*k; } }
+  else if(t>=10.6){ insetOp=ease(seg(t,10.6,11.0)); }
+  $("inset").setAttribute("opacity",insetOp.toFixed(3));
+  const sh2=t>14.8? 6*Math.exp(-(t-14.8)*6)*Math.sin((t-14.8)*80):0;
+  $("inset").setAttribute("transform",`translate(${P[0]+sh2},${P[1]}) rotate(${rot}) scale(${s},${s*(t>8.75&&t<9.3?lerp(1,0.8,seg(t,8.75,9.3)):1)}) translate(${-P[0]},${-P[1]})`);
+  $("connectors").setAttribute("opacity",(0.45*insetOp*(s>0.9?1:0)).toFixed(3));
+  $("page1").setAttribute("opacity", t<10?1:0); $("page2").setAttribute("opacity", t>=10?1:0);
+
+  // page 1 writing
+  hdr.textContent=typed(HDR,seg(t,1.5,2.1)); sub.textContent=typed(SUB,seg(t,1.9,2.3));
+  tA.textContent=typedR(A,seg(t,2.2,2.6)); tB.textContent=typedR(B,seg(t,2.55,2.95)); tX.textContent=t>2.95?"×":"";
+  const rl=ease(seg(t,2.95,3.15)); rule1.setAttribute("x1",(X-rl*14*DW).toFixed(1));
+  rows.forEach((r,i)=>{ r.textContent=typedR(rowsShown[i],seg(t,3.15+i*0.5,3.15+i*0.5+0.46)); });
+  const rl2=ease(seg(t,6.65,6.8)); rule2.setAttribute("x1",(X-rl2*14*DW).toFixed(1));
+  tSum.textContent=typedR(SUM,seg(t,6.75,7.0)*0.5);
+  // error found
+  const r3=rows[3]; let bb=null; try{ bb=r3.getBBox(); }catch(e){}
+  if(bb&&bb.width>0){ errCircle.setAttribute("cx",(bb.x+bb.width*0.5).toFixed(1)); errCircle.setAttribute("cy",(bb.y+bb.height*0.55).toFixed(1)); errCircle.setAttribute("rx",(bb.width*0.62).toFixed(1)); }
+  errCircle.setAttribute("opacity",(seg(t,7.0,7.1)*(0.75+0.25*Math.sin(t*18))).toFixed(2));
+  r3.setAttribute("fill", t>7.0? RED: INK);
+  const c1=ease(seg(t,7.75,7.95)), c2=ease(seg(t,7.95,8.15));
+  cross1.setAttribute("x2",(1150+c1*640).toFixed(1)); cross1.setAttribute("y2",(180+c1*680).toFixed(1)); cross1.setAttribute("opacity",c1>0?1:0);
+  cross2.setAttribute("x2",(1790-c2*640).toFixed(1)); cross2.setAttribute("y2",(180+c2*680).toFixed(1)); cross2.setAttribute("opacity",c2>0?1:0);
+
+  // page 2 chaos
+  hdr2.textContent=typed(HDR2,seg(t,10.9,11.5));
+  last.textContent=typed("1357¹⁰⁰ = ???",seg(t,13.75,14.0));
+  chaos.forEach(c=>{ c.t.textContent=typed(c.s,seg(t,c.start,c.start+c.dur));
+    if(c.ln){ let w=0; try{ w=c.t.getComputedTextLength(); }catch(e){} const k=ease(seg(t,c.start+c.dur+0.05,c.start+c.dur+0.2)); c.ln.setAttribute("x2",(-6+k*(w+12)).toFixed(1)); c.ln.setAttribute("opacity",k>0?1:0); } });
+  faux.forEach(f=>f.t.setAttribute("opacity",seg(t,f.start,f.start+0.15).toFixed(2)));
+  blots.forEach(b=>b.c.setAttribute("r",(b.r*ease(seg(t,b.start,b.start+0.15))).toFixed(1)));
+
+  // ball in hand and thrown
+  let bOp=0, bx=0, by=0, brot=0;
+  if(t>=9.25&&t<9.85){ [bx,by]=toScreen(hx,hy,shake); bOp=1; brot=t*200; }
+  else if(t>=9.85&&t<12){ const [sx,sy]=toScreen(112,-212); const k=seg(t,9.85,10.5); const ex2=1080, ey2=968;
+    if(t<10.5){ bx=lerp(sx,ex2,k); by=lerp(sy,ey2,k)-260*Math.sin(Math.PI*k)*(1-k*0.4); brot=t*500; }
+    else { const k2=seg(t,10.5,10.8); bx=ex2+30*k2; by=ey2-22*Math.sin(Math.PI*k2); brot=10.5*500+k2*90; }
+    bOp=1; }
+  else if(t>=12){ bx=1110; by=968; bOp=1; brot=10.5*500+90; }
+  handBall.setAttribute("opacity",bOp); handBall.setAttribute("transform",`translate(${bx.toFixed(1)},${by.toFixed(1)}) rotate(${brot.toFixed(1)})`);
+
+  // swirling numbers around the head
+  const [hcx,hcy]=toScreen(4,-236);
+  const swOn=ease(seg(t,11.8,12.6))*(1-ease(seg(t,15.0,15.5)));
+  swirl.forEach((e,i)=>{ const side=i%2?1:-1; const ph=((t-11.8)*0.42+i/SW.length)%1; const u=ph<0?ph+1:ph;
+    const x=hcx+side*(170+70*((i*3)%4)/3)+side*u*40, y=hcy-40-u*300;
+    e.setAttribute("x",x.toFixed(1)); e.setAttribute("y",y.toFixed(1));
+    e.setAttribute("opacity",(swOn*Math.sin(Math.PI*u)*0.95).toFixed(3)); e.setAttribute("font-size",(26+6*((i*7)%3)).toString()); });
+
+  // slam: impact lines + flying sheets
+  const [fx,fy]=toScreen(84,-160);
+  impactG.setAttribute("opacity",(seg(t,14.8,14.83)*(1-seg(t,14.95,15.15))).toFixed(2));
+  impactG.setAttribute("transform",`translate(${fx},${fy-6}) scale(${(1+2*seg(t,14.8,15.15)).toFixed(2)})`);
+  sheets.forEach(sh=>{ if(t<14.8){ sh.g.setAttribute("opacity",0); return; } const tt=t-14.8;
+    const drag=Math.min(tt,2.0); let x=sh.x0+sh.vx*drag*0.8+18*Math.sin(tt*5+sh.ph); let y=640+sh.vy*tt+620*tt*tt;
+    const vy=sh.vy+1240*tt; if(vy>120){ const t0=(120-sh.vy)/1240; const y0=640+sh.vy*t0+620*t0*t0; y=Math.min(960,y0+120*(tt-t0)+0*(tt)); }
+    y=Math.min(y,960); sh.g.setAttribute("opacity",1);
+    sh.g.setAttribute("transform",`translate(${x.toFixed(1)},${y.toFixed(1)}) rotate(${(y>=960? 85: sh.spin*tt*0.5+20*Math.sin(tt*4+sh.ph)).toFixed(1)}) scale(1,${y>=960?0.25:1})`); });
+
+  // bubbles
+  $("bubble1").setAttribute("opacity",(ease(seg(t,7.7,7.85))*(1-ease(seg(t,9.0,9.2)))).toFixed(2));
+  const b2=ease(seg(t,15.4,15.6)); $("bubble2").setAttribute("opacity",b2.toFixed(2));
+  $("bubble2").setAttribute("transform",`translate(560,350) scale(${(0.9+0.1*b2).toFixed(3)}) translate(-560,-350)`);
+}
+render(0);
+</script>
+</body></html>

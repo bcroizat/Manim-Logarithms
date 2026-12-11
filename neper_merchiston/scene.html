@@ -1,0 +1,280 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}</style>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <radialGradient id="moonG" cx="45%" cy="40%" r="60%">
+    <stop offset="0" stop-color="#fbf6e2"/><stop offset="1" stop-color="#d9d0b2"/>
+  </radialGradient>
+  <radialGradient id="moonGlow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".35"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+  <radialGradient id="winGlow"><stop offset="0" stop-color="#ffc864" stop-opacity=".55"/><stop offset="1" stop-color="#ffc864" stop-opacity="0"/></radialGradient>
+  <radialGradient id="horizon" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#0d1a2e" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf7a"/><stop offset=".5" stop-color="#c79a3e"/><stop offset="1" stop-color="#7d5a1e"/></linearGradient>
+  <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8c5634"/><stop offset="1" stop-color="#4a2814"/></linearGradient>
+  <radialGradient id="vign" cx="50%" cy="50%" r="50%"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".95"/></radialGradient>
+  <radialGradient id="moonHaloIn"><stop offset=".55" stop-color="#fff6d8" stop-opacity=".18"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="blur2"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="insetClip"><circle cx="440" cy="340" r="215"/></clipPath>
+</defs>
+
+<g id="world">
+  <rect width="1920" height="1080" fill="#000"/>
+  <rect x="0" y="500" width="1920" height="580" fill="url(#horizon)"/>
+  <g id="stars"></g>
+  <g id="constellation" fill="none" stroke="#9fb6e0" stroke-width="1.6" stroke-linecap="round"></g>
+  <g id="shoot"><line id="shootLine" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></g>
+
+  <!-- Lune -->
+  <g id="moon">
+    <circle cx="1700" cy="170" r="150" fill="url(#moonGlow)"/>
+    <circle cx="1700" cy="170" r="52" fill="url(#moonG)"/>
+    <g fill="#bdb393" opacity=".55">
+      <circle cx="1685" cy="155" r="11"/><circle cx="1716" cy="180" r="8"/><circle cx="1698" cy="196" r="6"/><circle cx="1722" cy="148" r="5"/><circle cx="1672" cy="182" r="7"/>
+    </g>
+  </g>
+
+  <!-- Château de Merchiston -->
+  <g id="castle">
+    <rect x="1215" y="470" width="100" height="415" fill="#161d2a"/>
+    <rect x="1205" y="455" width="120" height="18" fill="#1b2333"/>
+    <path d="M1205,455 v-16 h16 v8 h16 v-8 h16 v8 h16 v-8 h16 v8 h16 v-8 h12 v16z" fill="#1b2333"/>
+    <rect x="1300" y="430" width="270" height="455" fill="#1a2232"/>
+    <rect x="1530" y="430" width="40" height="455" fill="#232d42"/>
+    <g fill="#1f2839"><rect x="1288" y="408" width="294" height="24"/></g>
+    <g fill="#141a26">
+      <rect x="1300" y="432" width="10" height="10"/><rect x="1330" y="432" width="10" height="10"/><rect x="1360" y="432" width="10" height="10"/><rect x="1390" y="432" width="10" height="10"/><rect x="1420" y="432" width="10" height="10"/><rect x="1450" y="432" width="10" height="10"/><rect x="1480" y="432" width="10" height="10"/><rect x="1510" y="432" width="10" height="10"/><rect x="1540" y="432" width="10" height="10"/>
+    </g>
+    <path d="M1288,408 v-20 h20 v10 h22 v-10 h22 v10 h22 v-10 h22 v10 h22 v-10 h22 v10 h22 v-10 h22 v10 h22 v-10 h22 v10 h22 v-10 h22 v10 h20 v20z" fill="#1f2839"/>
+    <path d="M1345,392 v-20 h14 v-18 h14 v-18 h14 v-18 h14 v-18 h14 v-14 h20 v14 h14 v18 h14 v18 h14 v18 h14 v18 h14 v20 z" fill="#18202e"/>
+    <rect x="1455" y="250" width="22" height="50" fill="#18202e"/>
+    <rect x="1451" y="244" width="30" height="8" fill="#1f2839"/>
+    <g fill="#1d2536">
+      <rect x="1268" y="372" width="30" height="58"/><path d="M1264,374 L1283,322 L1302,374z"/>
+      <rect x="1572" y="372" width="30" height="58" fill="#252f45"/><path d="M1568,374 L1587,322 L1606,374z" fill="#252f45"/>
+    </g>
+    <rect x="1566" y="430" width="4" height="455" fill="#36425c"/>
+    <g id="windowsGlow">
+      <circle cx="1352" cy="560" r="55" fill="url(#winGlow)"/>
+      <circle cx="1492" cy="690" r="55" fill="url(#winGlow)"/>
+      <circle cx="1262" cy="620" r="45" fill="url(#winGlow)"/>
+    </g>
+    <g fill="#0a0d14">
+      <rect x="1420" y="520" width="16" height="30" rx="2"/><rect x="1342" y="680" width="16" height="30" rx="2"/><rect x="1484" y="800" width="16" height="30" rx="2"/><rect x="1255" y="760" width="14" height="24" rx="2"/>
+    </g>
+    <g id="litWin" fill="#f6bf5c">
+      <rect x="1344" y="546" width="16" height="30" rx="2"/><rect x="1484" y="676" width="16" height="30" rx="2"/><rect x="1255" y="608" width="14" height="24" rx="2"/>
+    </g>
+    <path d="M1240,885 v-44 a14,14 0 0 1 28,0 v44z" fill="#0b0f17"/>
+  </g>
+
+  <!-- Sol -->
+  <path d="M0,890 C380,868 760,884 1100,882 C1450,880 1700,866 1920,872 L1920,1080 L0,1080z" fill="#0c121c"/>
+  <path d="M0,890 C380,868 760,884 1100,882 C1450,880 1700,866 1920,872" fill="none" stroke="#1d2a3d" stroke-width="2"/>
+  <g stroke="#1a2536" stroke-width="2" fill="none" stroke-linecap="round">
+    <path d="M180,880 l-6,-14 M186,880 l2,-16 M192,880 l7,-12"/>
+    <path d="M620,882 l-5,-12 M626,882 l2,-14 M632,882 l6,-11"/>
+    <path d="M1130,882 l-5,-12 M1136,882 l2,-15 M1142,882 l6,-11"/>
+    <path d="M1760,870 l-5,-12 M1766,870 l2,-15 M1772,870 l6,-11"/>
+  </g>
+
+  <!-- Lunette -->
+  <g id="telescope" opacity="0">
+    <g id="tripod" stroke="#5a3a1f" stroke-width="7" stroke-linecap="round"></g>
+    <g id="tube"></g>
+    <circle id="sparkle" r="0" fill="#fff4cc" filter="url(#blur6)"/>
+  </g>
+
+  <!-- Neper -->
+  <g id="napier">
+    <g id="legB"><rect x="-6" y="-62" width="14" height="58" fill="#14121c"/><ellipse cx="6" cy="-5" rx="15" ry="6" fill="#0e0c12"/></g>
+    <g id="armB"><path d="M-12,0 L10,0 L16,70 L-8,74z" fill="#2b2036"/><circle cx="4" cy="82" r="9" fill="#d9b088"/></g>
+    <g id="legF"><rect x="-6" y="-62" width="14" height="58" fill="#1d1a26"/><ellipse cx="6" cy="-5" rx="15" ry="6" fill="#16131c"/></g>
+    <path d="M-36,-200 L36,-200 Q50,-120 62,-40 Q0,-28 -62,-40 Q-50,-120 -36,-200z" fill="#3a2b4a"/>
+    <path d="M30,-198 Q44,-120 56,-42 L44,-40 Q34,-120 22,-198z" fill="#6c5a7e"/>
+    <path d="M-36,-200 Q-50,-120 -62,-40 L-54,-41 Q-42,-120 -30,-200z" fill="#4c3b5e"/>
+    <circle cx="28" cy="-150" r="3" fill="#c9a050"/><circle cx="33" cy="-120" r="3" fill="#c9a050"/><circle cx="38" cy="-90" r="3" fill="#c9a050"/>
+    <g id="armF"><path d="M-12,0 L12,0 L18,70 L-8,76z" fill="#45345a"/><path d="M-8,70 L18,66 L19,74 L-7,78z" fill="#efe9da"/><circle cx="6" cy="86" r="9.5" fill="#e9c39b"/></g>
+    <g id="ruff"><ellipse cx="2" cy="-206" rx="50" ry="17" fill="#f3eee2"/></g>
+    <g id="head">
+      <path d="M-34,-238 Q-46,-250 -40,-268 Q-30,-252 -28,-240z" fill="#b9b2a6"/>
+      <circle cx="4" cy="-262" r="44" fill="#e9c39b"/>
+      <ellipse cx="-8" cy="-258" rx="7" ry="10" fill="#d4a97e"/>
+      <path d="M-42,-268 Q2,-336 50,-272 Q40,-282 4,-286 Q-30,-284 -42,-268z" fill="#1b1a1f" stroke="#3a3842" stroke-width="2"/>
+      <path d="M14,-280 q8,-3 16,1" stroke="#8f877a" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <circle cx="26" cy="-268" r="4" fill="#1e1a17"/>
+      <circle cx="27.3" cy="-269.4" r="1.2" fill="#fff"/>
+      <path d="M44,-268 Q55,-254 47,-248 Q43,-249 42,-251" fill="#dfb48a"/>
+      <path d="M-14,-244 Q6,-236 30,-240 Q46,-244 50,-236 Q46,-212 34,-190 Q24,-168 18,-150 Q8,-170 -2,-196 Q-12,-218 -14,-244z" fill="#cdbfa8"/>
+      <path d="M8,-224 Q16,-200 18,-160" stroke="#a89a82" stroke-width="2" fill="none"/>
+      <path d="M24,-226 Q26,-200 20,-170" stroke="#a89a82" stroke-width="2" fill="none"/>
+      <path d="M30,-243 Q42,-248 52,-240 Q44,-236 38,-238 Q34,-236 30,-243z" fill="#d9ccb6"/>
+    </g>
+  </g>
+
+  <!-- Vue dans la lunette : Lune réaliste -->
+  <g id="inset" opacity="0">
+    <circle cx="440" cy="340" r="226" fill="#000"/>
+    <g clip-path="url(#insetClip)">
+      <rect x="200" y="100" width="480" height="480" fill="#02040a"/>
+      <g id="insetStars"></g>
+      <circle cx="440" cy="340" r="210" fill="url(#moonHaloIn)"/>
+      <image id="moonImg" href="moon_tex.png" x="255" y="155" width="370" height="370"/>
+      <rect x="200" y="100" width="480" height="480" fill="url(#vign)"/>
+    </g>
+    <circle cx="440" cy="340" r="219" fill="none" stroke="url(#brass)" stroke-width="12"/>
+    <circle cx="440" cy="340" r="226" fill="none" stroke="#5c4115" stroke-width="3"/>
+  </g>
+  <line id="insetLink" stroke="#c9a050" stroke-width="2" stroke-dasharray="6 8" opacity="0"/>
+
+  <text id="year" x="0" y="0" font-family="DejaVu Serif, serif" font-size="96" font-weight="bold" fill="#f2c96a" text-anchor="middle" filter="url(#textGlow)" opacity="0" letter-spacing="6">1609</text>
+</g>
+<rect id="fade" width="1920" height="1080" fill="#000" opacity="1"/>
+</svg>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=clamp(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;};
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+let seed=7;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+
+// --- étoiles
+const stars=[];
+for(let i=0;i<380;i++){
+  const x=rnd()*1920, y=Math.pow(rnd(),1.4)*820;
+  const dm=Math.hypot(x-1700,y-170); if(dm<90) continue;
+  const r=rnd()<.08?2.4:(rnd()<.3?1.6:1);
+  const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',r);
+  c.setAttribute('fill',rnd()<.15?'#cfdcff':(rnd()<.1?'#ffe7c4':'#ffffff'));
+  $('stars').appendChild(c);
+  stars.push({el:c,base:.45+rnd()*.55,w:1+rnd()*3,p:rnd()*6.28,d:rnd()*2.5});
+}
+// quelques étoiles autour de la Lune dans la lunette
+for(let i=0;i<14;i++){ const a=rnd()*6.28, rr=200+rnd()*30; const c=document.createElementNS(NS,'circle');
+  c.setAttribute('cx',440+Math.cos(a)*rr); c.setAttribute('cy',340+Math.sin(a)*rr); c.setAttribute('r',.8+rnd()); c.setAttribute('fill','#fff'); c.setAttribute('opacity',.6); $('insetStars').appendChild(c); }
+// Grande Ourse
+const UMa=[[560,170],[650,150],[735,175],[805,210],[835,300],[945,285],[960,195]];
+const uLines=[[0,1],[1,2],[2,3],[3,4],[4,5],[5,6],[6,3]];
+const uStars=UMa.map(([x,y])=>{const c=document.createElementNS(NS,'circle');c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('r',3.2);c.setAttribute('fill','#fff');$('stars').appendChild(c);return c;});
+const uEls=uLines.map(([a,b])=>{const l=document.createElementNS(NS,'line');l.setAttribute('x1',UMa[a][0]);l.setAttribute('y1',UMa[a][1]);const L=Math.hypot(UMa[b][0]-UMa[a][0],UMa[b][1]-UMa[a][1]);l.dataset.bx=UMa[b][0];l.dataset.by=UMa[b][1];l.dataset.L=L;$('constellation').appendChild(l);return l;});
+
+// --- pose finale et position de la lunette (plus loin du château : XF 800 -> 640)
+const XF=640, GROUND=882;
+const PF={lean:5, head:-27};
+function rot(px,py,cx,cy,deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);const dx=px-cx,dy=py-cy;return [cx+c*dx-s*dy, cy+s*dx+c*dy];}
+function eyeWorld(x,lean,head){let e=rot(26,-268,0,-212,head);e=rot(e[0],e[1],0,0,lean);return [x+e[0],GROUND+e[1]];}
+const EYE=eyeWorld(XF,PF.lean,PF.head);
+const MOON=[1700,170];
+const ANG=Math.atan2(MOON[1]-EYE[1],MOON[0]-EYE[0]);
+const EP=[EYE[0]+16*Math.cos(ANG), EYE[1]+16*Math.sin(ANG)];
+const TL=330;
+(function buildTelescope(){
+  const g=$('tube');
+  g.setAttribute('transform',`translate(${EP[0]},${EP[1]}) rotate(${ANG*180/Math.PI})`);
+  g.innerHTML=`
+   <path d="M0,-6 L40,-8 L40,8 L0,6z" fill="url(#brass)"/>
+   <path d="M40,-10 L250,-15 L250,15 L40,10z" fill="url(#leather)"/>
+   <path d="M250,-16 L${TL},-18 L${TL},18 L250,16z" fill="url(#brass)"/>
+   <rect x="38" y="-12" width="8" height="24" rx="2" fill="#e6c36e"/>
+   <rect x="120" y="-14" width="7" height="28" rx="2" fill="#e6c36e"/>
+   <rect x="200" y="-15" width="7" height="30" rx="2" fill="#e6c36e"/>
+   <rect x="246" y="-18" width="9" height="36" rx="2" fill="#f0cf7a"/>
+   <rect x="${TL-4}" y="-21" width="8" height="42" rx="2" fill="#f0cf7a"/>
+   <ellipse cx="${TL+3}" cy="0" rx="3" ry="17" fill="#9fc1e6" opacity=".7"/>
+   <rect x="-4" y="-7" width="6" height="14" rx="2" fill="#7d5a1e"/>`;
+  const P=[EP[0]+140*Math.cos(ANG), EP[1]+140*Math.sin(ANG)+18];
+  const tp=$('tripod');
+  tp.innerHTML=`<line x1="${P[0]}" y1="${P[1]}" x2="${P[0]-70}" y2="${GROUND}"/>
+   <line x1="${P[0]}" y1="${P[1]}" x2="${P[0]+75}" y2="${GROUND-2}"/>
+   <line x1="${P[0]}" y1="${P[1]}" x2="${P[0]+8}" y2="${GROUND+6}" stroke="#4a2f18"/>
+   <circle cx="${P[0]}" cy="${P[1]-4}" r="11" fill="#c79a3e" stroke="none"/>
+   <rect x="${P[0]-5}" y="${P[1]-16}" width="10" height="16" fill="#8a6a2a" stroke="none"/>`;
+  window.PIV=P;
+})();
+const OBJ=[EP[0]+TL*Math.cos(ANG), EP[1]+TL*Math.sin(ANG)];
+$('year').setAttribute('x',XF-330); $('year').setAttribute('y',720);
+
+function render(t){
+  $('fade').setAttribute('opacity', Math.max(1-seg(t,0,2.2), seg(t,28.6,30)));
+  for(const s of stars){
+    const appear=clamp((t-.3-s.d)/1.2,0,1);
+    s.el.setAttribute('opacity',(appear*s.base*(.72+.28*Math.sin(t*s.w+s.p))).toFixed(3));
+  }
+  uStars.forEach((c,i)=>c.setAttribute('opacity',clamp((t-1-i*.2)/1,0,1)*(.85+.15*Math.sin(t*2+i))));
+  const cOn=seg(t,11.2,15.2), cOff=1-seg(t,17,18.5);
+  uEls.forEach((l,i)=>{
+    const u=clamp(cOn*uEls.length-i,0,1);
+    const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1');
+    l.setAttribute('x2',lerp(x1,+l.dataset.bx,u));l.setAttribute('y2',lerp(y1,+l.dataset.by,u));
+    l.setAttribute('opacity',(u>0?.55:0)*cOff);
+  });
+  const sh=(t-13.4)/0.9;
+  if(sh>0&&sh<1){const x=1150+sh*420,y=90+sh*170;const tl=Math.min(sh,.35)*1;
+    const L=$('shootLine');L.setAttribute('x1',x-tl*420);L.setAttribute('y1',y-tl*170);L.setAttribute('x2',x);L.setAttribute('y2',y);
+    L.setAttribute('opacity',Math.sin(sh*Math.PI));}else $('shootLine').setAttribute('opacity',0);
+  $('moon').setAttribute('opacity',seg(t,1.5,4));
+  const cu=seg(t,2.8,5.8);
+  $('castle').setAttribute('opacity',cu);
+  $('castle').setAttribute('transform',`translate(0,${(1-cu)*25})`);
+  const flick=.85+.15*Math.sin(t*9)*Math.sin(t*4.3);
+  $('litWin').setAttribute('opacity',seg(t,4.5,6)*flick);
+  $('windowsGlow').setAttribute('opacity',seg(t,4.5,6)*flick);
+
+  const walkU=clamp((t-5.6)/(10.4-5.6),0,1);
+  const wu=walkU<1? (walkU<.85? walkU/0.85*0.92 : .92+(walkU-.85)/.15*.08*(2-(walkU-.85)/.15)) : 1;
+  const x=lerp(-140,XF,wu);
+  const walking=t>5.6&&t<10.4;
+  const ph=(x+140)/34;
+  const amp=walking?Math.min(1,(10.4-t)/0.6):0;
+  const swing=Math.sin(ph)*24*amp;
+  const bob=Math.abs(Math.sin(ph))*5*amp;
+  const breath=Math.sin(t*1.8)*1.5*(walking?0:1);
+  let head=lerp(0,-26,seg(t,10.6,12.2));
+  head=lerp(head,-6,seg(t,15.6,16.8));
+  head=lerp(head,PF.head,seg(t,18.6,20.6));
+  head+=Math.sin(t*1.3)*1.2*seg(t,11,12);
+  let arm=-swing*0.8;
+  arm=lerp(arm,-128,seg(t,12.2,13.3));
+  arm=lerp(arm,-8,seg(t,14.6,15.8));
+  arm=lerp(arm,-138,seg(t,18.8,20.6));
+  const armB=swing*0.8;
+  const lean=lerp(0,PF.lean,seg(t,18.6,20.6)) + (walking?2:0);
+  $('napier').setAttribute('transform',`translate(${x},${GROUND-bob}) rotate(${lean})`);
+  $('legF').setAttribute('transform',`rotate(${swing},0,-62)`);
+  $('legB').setAttribute('transform',`rotate(${-swing},0,-62)`);
+  $('armF').setAttribute('transform',`translate(6,-190) rotate(${arm})`);
+  $('armB').setAttribute('transform',`translate(-14,-190) rotate(${armB})`);
+  $('head').setAttribute('transform',`translate(0,${breath*0.6}) rotate(${head},0,-212)`);
+  $('ruff').setAttribute('transform',`translate(0,${breath*0.4})`);
+
+  const tu=seg(t,15.2,16.6);
+  const tel=$('telescope');
+  tel.setAttribute('opacity',tu);
+  const sc=lerp(.6,1,tu);
+  tel.setAttribute('transform',`translate(${PIV[0]},${PIV[1]}) scale(${sc}) translate(${-PIV[0]},${-PIV[1]})`);
+  const sp=(t-15.2)/1.4;
+  const spark=$('sparkle');
+  if(sp>0&&sp<1){spark.setAttribute('cx',PIV[0]);spark.setAttribute('cy',PIV[1]-30);spark.setAttribute('r',20+sp*160);spark.setAttribute('opacity',(1-sp)*.6);}else spark.setAttribute('opacity',0);
+  const yu=seg(t,15.8,17.4);
+  $('year').setAttribute('opacity',yu);
+  $('year').setAttribute('transform',`translate(0,${(1-yu)*20})`);
+
+  const iu=seg(t,21.4,22.8)*(1-seg(t,26.6,27.8));
+  const ins=$('inset');
+  ins.setAttribute('opacity',iu);
+  const isc=lerp(.75,1,iu);
+  ins.setAttribute('transform',`translate(440,340) scale(${isc}) translate(-440,-340)`);
+  // légère dérive de la Lune dans le champ, comme dans une vraie lunette
+  const dr=(t-21.4)*2.2;
+  $('moonImg').setAttribute('x',(255+dr).toFixed(2)); $('moonImg').setAttribute('y',(155-dr*0.3).toFixed(2));
+}
+window.render=render;
+render(0);
+</script>
+</body></html>
