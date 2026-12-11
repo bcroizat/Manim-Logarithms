@@ -1,0 +1,379 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}svg{display:block}text{font-family:"DejaVu Serif",serif}</style>
+<script src="../neper_merchiston/napier.js"></script>
+<script src="kepler_char.js"></script>
+</head><body>
+<svg id="s" xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080">
+<defs>
+  <radialGradient id="horizon" cx="50%" cy="100%" r="70%"><stop offset="0" stop-color="#0d1a2e" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+  <linearGradient id="brass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f0cf7a"/><stop offset=".5" stop-color="#c79a3e"/><stop offset="1" stop-color="#7d5a1e"/></linearGradient>
+  <linearGradient id="leather" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5d6f8c"/><stop offset="1" stop-color="#27324a"/></linearGradient>
+  <radialGradient id="vign"><stop offset=".72" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".95"/></radialGradient>
+  <radialGradient id="venG" cx="42%" cy="40%" r="62%"><stop offset="0" stop-color="#fffef4"/><stop offset=".75" stop-color="#f6ecc8"/><stop offset="1" stop-color="#d9c99a"/></radialGradient>
+  <radialGradient id="jupG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#f6e2bf"/><stop offset="1" stop-color="#b98e5c"/></radialGradient>
+  <radialGradient id="glowW"><stop offset="0" stop-color="#ffcf7a" stop-opacity=".5"/><stop offset=".5" stop-color="#ffb54a" stop-opacity=".12"/><stop offset="1" stop-color="#ffb54a" stop-opacity="0"/></radialGradient>
+  <radialGradient id="flameG" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fffbe6"/><stop offset=".5" stop-color="#ffd25a"/><stop offset="1" stop-color="#ff8a1e"/></radialGradient>
+  <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4b2a"/><stop offset="1" stop-color="#4a2a14"/></linearGradient>
+  <linearGradient id="parch" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3e7c6"/><stop offset="1" stop-color="#dcc797"/></linearGradient>
+  <radialGradient id="sunG" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#fffbe0"/><stop offset=".6" stop-color="#ffd24a"/><stop offset="1" stop-color="#ff9a1a"/></radialGradient>
+  <radialGradient id="sunGlow"><stop offset="0" stop-color="#ffc840" stop-opacity=".55"/><stop offset="1" stop-color="#ffc840" stop-opacity="0"/></radialGradient>
+  <radialGradient id="pStar"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#fff3d6" stop-opacity="0"/></radialGradient>
+  <filter id="blur6"><feGaussianBlur stdDeviation="6"/></filter>
+  <filter id="textGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <clipPath id="insetClip"><circle cx="440" cy="340" r="215"/></clipPath>
+  <clipPath id="plotClip2"><rect x="1070" y="495" width="740" height="335"/></clipPath>
+</defs>
+
+<rect width="1920" height="1080" fill="#000"/>
+<g id="stars"></g>
+
+<!-- ========== SCÈNE A : la lunette ========== -->
+<g id="sceneA">
+  <rect x="0" y="500" width="1920" height="580" fill="url(#horizon)"/>
+  <!-- Jupiter, astre brillant -->
+  <circle cx="1500" cy="230" r="40" fill="url(#pStar)" opacity=".6"/>
+  <circle id="jupStar" cx="1500" cy="230" r="5" fill="#fff6dc"/>
+  <circle cx="1480" cy="380" r="46" fill="url(#pStar)" opacity=".75"/>
+  <circle id="venStar" cx="1480" cy="380" r="6" fill="#fffdf0"/>
+  <!-- silhouette de Prague -->
+  <g fill="#121a27">
+    <path d="M1180,885 v-60 h50 v-25 l25,-20 l25,20 v25 h40 v-40 h60 v40 h30 v-90 l10,-20 l10,20 v-10 h40 v-30 l6,-60 l6,60 v30 l14,0 v-30 l6,-60 l6,60 v30 h14 v100 h40 v-50 l30,-25 l30,25 v50 h60 v-30 h50 v-20 l20,-15 l20,15 v20 h60 v95z"/>
+  </g>
+  <g fill="#f2b14d" opacity=".85">
+    <rect x="1262" y="830" width="8" height="12"/><rect x="1352" y="822" width="8" height="12"/><rect x="1500" y="840" width="8" height="12"/><rect x="1640" y="846" width="8" height="12"/><rect x="1736" y="850" width="8" height="12"/>
+  </g>
+  <path d="M0,890 C380,868 760,884 1100,882 C1450,880 1700,866 1920,872 L1920,1080 L0,1080z" fill="#0c121c"/>
+  <path d="M0,890 C380,868 760,884 1100,882 C1450,880 1700,866 1920,872" fill="none" stroke="#1d2a3d" stroke-width="2"/>
+  <g id="telescope">
+    <g id="tripod" stroke="#5a3a1f" stroke-width="7" stroke-linecap="round"></g>
+    <g id="tubeRot"><g id="tube"></g></g>
+  </g>
+  <g id="kA"></g>
+  <!-- vue dans la lunette : Jupiter et ses satellites -->
+  <g id="inset" opacity="0">
+    <circle cx="440" cy="340" r="226" fill="#000"/>
+    <g clip-path="url(#insetClip)">
+      <rect x="200" y="100" width="480" height="480" fill="#03050b"/>
+      <g id="venSys" opacity="0"><circle cx="440" cy="340" r="135" fill="#fff6d8" opacity=".08" filter="url(#blur6)"/><circle cx="440" cy="340" r="88" fill="url(#venG)"/></g>
+      <g id="jupSys">
+        <circle cx="440" cy="340" r="62" fill="url(#jupG)"/>
+        <g fill="#a87850" opacity=".6"><rect x="378" y="318" width="124" height="7"/><rect x="378" y="350" width="124" height="9"/><rect x="378" y="368" width="124" height="4"/></g>
+        <circle cx="440" cy="340" r="62" fill="none" stroke="#000" stroke-opacity=".25" stroke-width="10"/>
+        <g fill="#fff6e0"><circle id="io" r="6"/><circle id="eu" r="5.5"/><circle id="ga" r="7"/><circle id="ca" r="6.5"/></g>
+      </g>
+      <rect x="200" y="100" width="480" height="480" fill="url(#vign)"/>
+    </g>
+    <circle cx="440" cy="340" r="219" fill="none" stroke="url(#brass)" stroke-width="12"/>
+    <text id="insetLabel" x="440" y="620" fill="#e9d29a" font-size="34" text-anchor="middle">Jupiter et ses satellites</text>
+  </g>
+</g>
+
+<!-- ========== SCÈNE B : les calculs ========== -->
+<g id="sceneB" opacity="0">
+  <circle id="candleGlow" cx="790" cy="640" r="520" fill="url(#glowW)"/>
+  <path d="M0,882 L1920,882" stroke="#2a1e14" stroke-width="3"/>
+  <rect x="0" y="882" width="1920" height="198" fill="#0d0a07"/>
+  <!-- bureau -->
+  <g id="desk">
+    <rect x="470" y="757" width="16" height="125" fill="#3a2210"/>
+    <rect x="840" y="757" width="16" height="125" fill="#3a2210"/>
+    <rect x="455" y="742" width="420" height="18" rx="3" fill="url(#wood)"/>
+    <g id="pile"></g>
+    <!-- livres -->
+    <rect x="690" y="712" width="80" height="14" fill="#6b2a22"/><rect x="694" y="698" width="72" height="14" fill="#2f4a3a"/><rect x="688" y="726" width="86" height="16" fill="#4b3a6a"/>
+    <!-- feuille en cours -->
+    <path d="M500,742 L520,736 L640,736 L652,742z" fill="#efe3c2"/>
+    <!-- encrier -->
+    <rect x="655" y="724" width="22" height="18" rx="4" fill="#1a1a22"/>
+    <!-- bougie -->
+    <ellipse cx="800" cy="740" rx="30" ry="6" fill="#8a6a2a"/>
+    <rect id="candle" x="790" y="670" width="20" height="70" fill="#efe6cf"/>
+    <path id="flame" fill="url(#flameG)"/>
+    <line id="wick" stroke="#222" stroke-width="2"/>
+  </g>
+  <g id="kB"></g>
+  <!-- parchemin -->
+  <g id="panel" opacity="0">
+    <rect x="960" y="70" width="900" height="800" rx="10" fill="url(#parch)"/>
+    <rect x="960" y="70" width="900" height="800" rx="10" fill="none" stroke="#9c8152" stroke-width="4"/>
+    <g id="tableG" fill="#3a2614" font-size="31"></g>
+    <g id="plotG" opacity="0">
+      <g stroke="#5a4428" stroke-width="2.5">
+        <line id="xAxis" x1="1080" x2="1810"/><line x1="1080" y1="830" x2="1080" y2="490"/>
+      </g>
+      <path id="xArrow" fill="#5a4428"/><path d="M1080,490 l-7,14 h14z" fill="#5a4428"/>
+      <text id="xLab" x="1800" font-size="28" fill="#3a2614" text-anchor="end" font-style="italic">log a</text>
+      <text id="oLab" x="1068" font-size="26" fill="#3a2614" text-anchor="end">O</text>
+      <g id="bMark" opacity="0"><line id="bTick" x1="1068" x2="1092" stroke="#a0331f" stroke-width="3"/><text id="bLab" x="1060" font-size="30" fill="#a0331f" text-anchor="end" font-style="italic">b</text></g>
+      <text x="1095" y="512" font-size="28" fill="#3a2614" font-style="italic">log T</text>
+      <g clip-path="url(#plotClip2)"><line id="fitLine" stroke="#a0331f" stroke-width="3.5" stroke-linecap="round"/></g>
+      <g id="pts"></g>
+      <text id="slope" x="1110" y="600" font-size="34" fill="#a0331f" opacity="0">pente = 3/2</text>
+    </g>
+    <g id="formula" opacity="0">
+      <rect x="960" y="70" width="900" height="800" rx="10" fill="url(#parch)"/>
+      <rect x="960" y="70" width="900" height="800" rx="10" fill="none" stroke="#9c8152" stroke-width="4"/>
+      <text x="1410" y="250" font-size="58" fill="#3a2614" text-anchor="middle">log T = 3/2 · log a + b</text>
+      <text id="impl" x="1410" y="350" font-size="64" fill="#3a2614" text-anchor="middle" opacity="0">⟹</text>
+      <text id="big" x="1410" y="510" font-size="128" font-weight="bold" fill="#8a2a14" text-anchor="middle" opacity="0">T² = C · a³</text>
+      <g id="cdef" opacity="0"><text x="1410" y="630" font-size="42" fill="#3a2614" text-anchor="middle">C ≈ 0,000 133, pour toutes les planètes</text><text x="1410" y="680" font-size="26" fill="#6a5434" text-anchor="middle" font-style="italic">(T en jours, a avec Terre–Soleil = 1000)</text></g>
+      <text id="sig" x="1410" y="780" font-size="38" fill="#5a4428" text-anchor="middle" font-style="italic" opacity="0">Kepler, 1618</text>
+    </g>
+  </g>
+</g>
+
+<!-- ========== SCÈNE C : système solaire ========== -->
+<g id="sceneC" opacity="0">
+  <g id="orbits" fill="none" stroke="#5d7090" stroke-width="1.6"></g>
+  <circle id="sunGlowC" cx="960" cy="540" r="160" fill="url(#sunGlow)"/>
+  <circle id="sun" cx="960" cy="540" r="40" fill="url(#sunG)"/>
+  <g id="planets"></g>
+  <g id="labels" font-size="24" fill="#c9d4e8" text-anchor="middle"></g>
+  <text id="lawC" x="80" y="130" font-size="78" font-weight="bold" fill="#f2c96a" filter="url(#textGlow)" opacity="0">T² ∝ a³</text>
+</g>
+
+<rect id="fade" width="1920" height="1080" fill="#000" opacity="1"/>
+</svg>
+
+<script>
+const NS='http://www.w3.org/2000/svg';
+const $=id=>document.getElementById(id);
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const ease=x=>{x=clamp(x,0,1);return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;};
+const seg=(t,a,b)=>ease((t-a)/(b-a));
+const lerp=(a,b,u)=>a+(b-a)*u;
+let seed=11;const rnd=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
+const el=(tag,attrs,parent)=>{const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e;};
+const fr=(x,d)=>x.toFixed(d).replace('.',',').replace('-','−');
+
+// ---------- étoiles (partagées) ----------
+const stars=[];
+for(let i=0;i<420;i++){
+  const x=rnd()*1920,y=rnd()*1080;
+  const r=rnd()<.07?2.3:(rnd()<.3?1.5:1);
+  const c=el('circle',{cx:x,cy:y,r,fill:rnd()<.15?'#cfdcff':'#fff'},$('stars'));
+  stars.push({el:c,y,base:.4+rnd()*.6,w:1+rnd()*3,p:rnd()*6.28,d:rnd()*2});
+}
+
+// ---------- personnage Kepler ----------
+function kepler(p){return `
+ <g id="${p}_legB"><rect x="-6" y="-78" width="13" height="74" fill="#15151d"/><ellipse cx="6" cy="-5" rx="15" ry="6" fill="#0d0d12"/></g>
+ <g id="${p}_armB"><path d="M-11,0 L11,0 L13,72 L-7,74z" fill="#141318"/><path d="M-7,68 L13,66 L13,74 L-7,76z" fill="#e8e1d0"/><g id="${p}_handB" transform="translate(2,72) rotate(88) scale(.6)"></g></g>
+ <g id="${p}_legF"><rect x="-6" y="-78" width="13" height="74" fill="#1e1e28"/><ellipse cx="6" cy="-5" rx="15" ry="6" fill="#13131a"/></g>
+ <path d="M-34,-202 L34,-202 Q44,-140 54,-74 Q0,-64 -54,-74 Q-44,-140 -34,-202z" fill="#1c1b21"/>
+ <g stroke="#2b2932" stroke-width="1.4">${Array.from({length:9},(_,i)=>`<path d="M${-30+i*8},-196 l-10,40 M${-34+i*8},-150 l-10,40 M${-38+i*8},-110 l-8,30"/>`).join("")}</g>
+ <path d="M26,-200 Q38,-140 48,-76 L38,-74 Q30,-140 18,-200z" fill="#34323b"/>
+ 
+ ${[-188,-174,-160,-146,-132,-118,-104,-90].map((y,i)=>`<circle cx="${22+i*1.6}" cy="${y}" r="2.6" fill="#8f7a4e"/>`).join("")}
+ <g id="${p}_armF"><path d="M-12,0 L12,0 L15,72 L-8,76z" fill="#222129"/><path d="M-8,0 Q-10,36 -6,72" stroke="#2e2c35" stroke-width="2" fill="none"/><path d="M-8,69 L16,66 L17,76 L14,80 L10,76 L6,81 L2,77 L-2,82 L-6,77 L-8,78z" fill="#f2ede1"/><g id="${p}_handF" transform="translate(4,75) rotate(88) scale(.62)"></g><line id="${p}_quill" x1="9" y1="87" x2="44" y2="42" stroke="#f4efe2" stroke-width="3" opacity="0"/></g>
+ <g id="${p}_ruff"></g>
+ <g id="${p}_head"></g>`;}
+$('kA').innerHTML=`<g id="A">${kepler('A')}</g>`;
+$('kB').innerHTML=`<g id="B">${kepler('B')}</g>`;
+const HANDS={};
+['A','B'].forEach(p=>{ keplerRuff($(p+'_ruff'),2,-206,58,15); keplerHead($(p+'_head'),4,-262);
+  HANDS[p]={F:napierHand($(p+'_handF')),B:napierHand($(p+'_handB'),'#d9b088')}; });
+function pose(p,o){
+  $(p).setAttribute('transform',`translate(${o.x},${o.y}) rotate(${o.lean||0})`);
+  $(p+'_legF').setAttribute('transform',`rotate(${o.swing||0},0,-78)`);
+  $(p+'_legB').setAttribute('transform',`rotate(${-(o.swing||0)},0,-78)`);
+  $(p+'_armF').setAttribute('transform',`translate(6,-192) rotate(${o.arm||0})`);
+  $(p+'_armB').setAttribute('transform',`translate(-14,-192) rotate(${o.armB||0})`);
+  $(p+'_head').setAttribute('transform',`translate(0,${o.br||0}) rotate(${o.head||0},0,-212)`);
+  $(p+'_ruff').setAttribute('transform',`translate(0,${(o.br||0)*.6})`);
+  HANDS[p].F.set(...(o.handF||['grip','open',.35])); HANDS[p].B.set(...(o.handB||['grip','open',.35]));
+}
+
+// ---------- lunette (scène A) ----------
+const GROUND=882, XF=760, PF={lean:5,head:-27};
+function rot(px,py,cx,cy,deg){const a=deg*Math.PI/180,c=Math.cos(a),s=Math.sin(a);const dx=px-cx,dy=py-cy;return [cx+c*dx-s*dy,cy+s*dx+c*dy];}
+let E=rot(26,-268,0,-212,PF.head);E=rot(E[0],E[1],0,0,PF.lean);const EYE=[XF+E[0],GROUND+E[1]];
+const TGT=[1500,230];const ANG=Math.atan2(TGT[1]-EYE[1],TGT[0]-EYE[0]);
+const EP=[EYE[0]+16*Math.cos(ANG),EYE[1]+16*Math.sin(ANG)];const TL=320;
+$('tube').setAttribute('transform',`translate(${EP[0]},${EP[1]}) rotate(${ANG*180/Math.PI})`);
+$('tube').innerHTML=`<path d="M0,-6 L40,-8 L40,8 L0,6z" fill="url(#brass)"/>
+ <path d="M40,-10 L250,-14 L250,14 L40,10z" fill="url(#leather)"/>
+ <path d="M250,-15 L${TL},-17 L${TL},17 L250,15z" fill="url(#brass)"/>
+ <rect x="38" y="-12" width="8" height="24" rx="2" fill="#e6c36e"/><rect x="145" y="-13" width="7" height="26" rx="2" fill="#e6c36e"/>
+ <rect x="246" y="-17" width="9" height="34" rx="2" fill="#f0cf7a"/><rect x="${TL-4}" y="-20" width="8" height="40" rx="2" fill="#f0cf7a"/>
+ <ellipse cx="${TL+3}" cy="0" rx="3" ry="16" fill="#9fc1e6" opacity=".7"/>`;
+const PIV=[EP[0]+140*Math.cos(ANG),EP[1]+140*Math.sin(ANG)+18];
+const Q=[EP[0]+140*Math.cos(ANG),EP[1]+140*Math.sin(ANG)];
+const VEN=[1480,380];
+const DTH=(Math.atan2(VEN[1]-Q[1],VEN[0]-Q[0])-ANG)*180/Math.PI;
+const EP2=rot(EP[0],EP[1],Q[0],Q[1],DTH), A2=ANG+DTH*Math.PI/180;
+const EYE2=[EP2[0]-16*Math.cos(A2),EP2[1]-16*Math.sin(A2)];
+let PV={x:XF,lean:5,head:-27},best=1e9;
+for(let dx=-40;dx<=40;dx+=1)for(let ln=-4;ln<=14;ln+=.25)for(let hd=-45;hd<=5;hd+=.5){
+  let e=rot(26,-268,0,-212,hd);e=rot(e[0],e[1],0,0,ln);const d=Math.hypot(XF+dx+e[0]-EYE2[0],GROUND+e[1]-EYE2[1])+Math.abs(dx)*.05;
+  if(d<best){best=d;PV={x:XF+dx,lean:ln,head:hd};}}
+$('tripod').innerHTML=`<line x1="${PIV[0]}" y1="${PIV[1]}" x2="${PIV[0]-70}" y2="${GROUND}"/>
+ <line x1="${PIV[0]}" y1="${PIV[1]}" x2="${PIV[0]+75}" y2="${GROUND-2}"/>
+ <line x1="${PIV[0]}" y1="${PIV[1]}" x2="${PIV[0]+8}" y2="${GROUND+6}" stroke="#4a2f18"/>
+ <circle cx="${PIV[0]}" cy="${PIV[1]-4}" r="11" fill="#c79a3e" stroke="none"/>`;
+
+// ---------- données planétaires ----------
+const PL=[
+ {n:'Mercure',ak:388,Td:88,a:.387,T:.241,e:.206,w:77,r:5,c:'#b9b1a5'},
+ {n:'Vénus',ak:724,Td:225,a:.723,T:.615,e:.007,w:131,r:8,c:'#ecd9a8'},
+ {n:'Terre',ak:1000,Td:365,a:1,T:1,e:.017,w:103,r:8.5,c:'#5d9be0'},
+ {n:'Mars',ak:1524,Td:687,a:1.524,T:1.881,e:.093,w:336,r:6.5,c:'#d4643a'},
+ {n:'Jupiter',ak:5200,Td:4333,a:5.203,T:11.862,e:.048,w:14,r:17,c:'#d8b48a'},
+ {n:'Saturne',ak:9510,Td:10759,a:9.537,T:29.457,e:.054,w:93,r:14,c:'#e3cf98'}];
+
+// ---------- tableau ----------
+const COLS=[[1000,'start'],[1330,'end'],[1490,'end'],[1650,'end'],[1815,'end']];
+const tg=$('tableG');
+el('text',{x:1410,y:135,'text-anchor':'middle','font-size':34,'font-style':'italic'},tg).textContent='Les mouvements des planètes';
+const hdr=['Planète','a','T','log a','log T'];
+hdr.forEach((h,i)=>{el('text',{x:COLS[i][0],y:195,'text-anchor':COLS[i][1],'font-weight':'bold','font-style':i?'italic':'normal'},tg).textContent=h;});
+el('line',{x1:995,y1:210,x2:1825,y2:210,stroke:'#5a4428','stroke-width':2},tg);
+const rows=PL.map((p,k)=>{
+  const vals=[p.n,String(p.ak),String(p.Td),fr(Math.log10(p.ak),3),fr(Math.log10(p.Td),3)];
+  const y=255+k*44;
+  return vals.map((v,i)=>{const t=el('text',{x:COLS[i][0],y,'text-anchor':COLS[i][1],fill:i>=3?'#8a2a14':'#3a2614'},tg);t.dataset.full=v;return t;});
+});
+el('text',{x:1000,y:540,'font-size':22,'font-style':'italic',fill:'#6a5434'},tg).textContent='a : distance moyenne au Soleil (Terre = 1000)    T : période (jours)';
+el('text',{x:1000,y:572,'font-size':22,'font-style':'italic',fill:'#6a5434'},tg).textContent='d’après Kepler, Harmonices Mundi, livre V, chap. 4';
+// graphe
+const PX=v=>1080+v/4.2*700, PY=v=>820-(v+2.2)/6.6*330;
+const BI=Math.log10(365)-1.5*Math.log10(1000);
+(function(){const y0=PY(0);
+ $('xAxis').setAttribute('y1',y0);$('xAxis').setAttribute('y2',y0);
+ $('xArrow').setAttribute('d',`M1810,${y0} l-14,-7 v14z`);
+ $('xLab').setAttribute('y',y0+36);$('oLab').setAttribute('y',y0+30);
+ $('bTick').setAttribute('y1',PY(BI));$('bTick').setAttribute('y2',PY(BI));$('bLab').setAttribute('y',PY(BI)+10);})();
+const ptEls=PL.map(p=>el('circle',{cx:PX(Math.log10(p.ak)),cy:PY(Math.log10(p.Td)),r:9,fill:'#3a2614',opacity:0},$('pts')));
+
+// ---------- système solaire ----------
+const TILT=.42, CX=960, CY=540;
+const orbitEls=PL.map(()=>el('path',{},$('orbits')));
+const planetEls=PL.map(p=>{const g=el('g',{},$('planets'));
+  if(p.n==='Saturne') el('ellipse',{rx:p.r*2.1,ry:p.r*.7,fill:'none',stroke:'#cdb985','stroke-width':3},g);
+  el('circle',{r:p.r,fill:p.c},g); return g;});
+const labelEls=PL.map(p=>{const t=el('text',{},$('labels'));t.textContent=p.n;return t;});
+function kepPos(p,M){let Ea=M;for(let i=0;i<6;i++)Ea=M+p.e*Math.sin(Ea);
+  let x=p.a*(Math.cos(Ea)-p.e), y=p.a*Math.sqrt(1-p.e*p.e)*Math.sin(Ea);
+  const w=p.w*Math.PI/180; return [x*Math.cos(w)-y*Math.sin(w), x*Math.sin(w)+y*Math.cos(w)];}
+
+// ---------- pile de feuilles ----------
+const sheets=[];for(let i=0;i<22;i++){sheets.push(el('rect',{x:520+(rnd()-.5)*10,y:736-i*3,width:120,height:3,fill:i%2?'#e6d8b2':'#d9c99e',opacity:0},$('pile')));}
+
+// ================= RENDU =================
+// Extra naked-eye watching: Kepler stops short of the telescope, points at Jupiter then Venus,
+// then walks on to the eyepiece; the original timeline resumes 10 s later.
+const XS=590, W1=6.4, OBS=8.6, W2=1.4, SH=OBS+W2; // SH = 10 s
+function kf(d,K){ if(d<=K[0][0]) return K[0][1]; for(let i=0;i<K.length-1;i++){ const a=K[i],b=K[i+1];
+  if(d<=b[0]){ const u=(d-a[0])/(b[0]-a[0]); return lerp(a[1],b[1],u*u*(3-2*u)); } } return K[K.length-1][1]; }
+const HEAD_O=[[0,0],[0.8,-22],[2.5,-24],[3.6,-19],[4.8,-14],[6.4,-15],[7.6,-20],[8.6,0]];
+const ARM_O=[[0,0],[1.2,0],[2.2,-119],[3.8,-119],[4.8,-109],[6.4,-109],[7.5,0],[8.6,0]];
+function render(T){
+  const t= T<W1? T : (T<W1+SH? W1 : T-SH);
+  $('fade').setAttribute('opacity',Math.max(1-seg(t,0,2),seg(t,54.3,55.5)));
+  for(const s of stars){const ap=clamp((t-.2-s.d)/1.2,0,1);
+    s.el.setAttribute('opacity',(ap*s.base*(.72+.28*Math.sin(T*s.w+s.p))*(t<20.5||t>42.5?1:.15)).toFixed(3));}
+
+  // ---- A
+  const aOp=1-seg(t,19.8,21); $('sceneA').setAttribute('opacity',aOp);
+  $('jupStar').setAttribute('r',4.5+Math.sin(T*3)*.6);
+  $('venStar').setAttribute('r',5.5+Math.sin(T*2.3)*.7);
+  const wu=clamp((t-2.2)/(6.4-2.2),0,1), xw=lerp(-140,T<W1+SH?XS:XF,1-Math.pow(1-wu,1.6));
+  const walking=t>2.2&&t<6.4, ph=(xw+140)/34, amp=walking?Math.min(1,(6.4-t)/.6):0;
+  const swing=Math.sin(ph)*24*amp;
+  let head=lerp(0,-22,seg(t,6.5,7.3)); head=lerp(head,PF.head,seg(t,7.5,8.7));
+  let arm=-swing*.8; arm=lerp(arm,-138,seg(t,7.5,8.7));
+  let lean=lerp(0,PF.lean,seg(t,7.5,8.7))+(walking?2:0), x=xw;
+  // il se redresse, bouge la lunette, puis revient à l'oculaire
+  const wd=seg(t,12.6,13.3), mv=seg(t,13.4,14.8), bk=seg(t,14.9,16);
+  head=lerp(head,-12,wd); lean=lerp(lean,0,wd);
+  arm=arm+DTH*mv;
+  head=lerp(head,PV.head,bk); lean=lerp(lean,PV.lean,bk); x=lerp(x,PV.x,bk);
+  $('tubeRot').setAttribute('transform',`rotate(${DTH*mv},${Q[0]},${Q[1]})`);
+  let handF=['grip','open',.35], yA=GROUND-Math.abs(Math.sin(ph))*5*amp, swA=swing, br=Math.sin(T*1.8)*1.2*(walking?0:1);
+  if(t>=7.5) handF=['grip','grip',0];
+  if(T>=W1&&T<W1+SH){ const d=T-W1;
+    if(d<OBS){ x=XS; head=kf(d,HEAD_O)+Math.sin(T*1.1)*1.2; arm=kf(d,ARM_O); lean=0; swA=0; yA=GROUND; br=Math.sin(T*1.8)*1.2;
+      const pt=clamp((d-1.5)/0.3,0,1)*(1-clamp((d-6.8)/0.3,0,1)); handF=['grip','point',pt]; }
+    else { const u=(d-OBS)/W2; x=lerp(XS,XF,u); const ph2=(x+140)/34, a2=Math.min(1,(1-u)*W2/.5);
+      swA=Math.sin(ph2)*24*a2; arm=-swA*.8; head=0; lean=2; yA=GROUND-Math.abs(Math.sin(ph2))*5*a2; br=0; }
+  }
+  pose('A',{x,y:yA,lean,swing:swA,arm,armB:swA*.8,head,br,handF});
+  const j=seg(t,8.9,9.9)*(1-seg(t,12,12.7)), v=seg(t,16.2,17.2)*(1-seg(t,19.6,20.4));
+  const iu=Math.max(j,v);
+  $('jupSys').setAttribute('opacity',t<14?1:0); $('venSys').setAttribute('opacity',t<14?0:1);
+  $('insetLabel').textContent=t<14?'Jupiter et ses satellites':'Vénus';
+  $('inset').setAttribute('opacity',iu);
+  $('inset').setAttribute('transform',`translate(440,340) scale(${lerp(.75,1,iu)}) translate(-440,-340)`);
+  [['io',-150],['eu',-95],['ga',112],['ca',195]].forEach(([id,dx],k)=>{
+    $(id).setAttribute('cx',440+dx+Math.sin(t*.5+k)*6); $(id).setAttribute('cy',340+(k-1.5)*2);});
+
+  renderBC(t-5.5);
+}
+function renderBC(t){
+  // ---- B
+  const bOp=seg(t,15.4,16.6)*(1-seg(t,36.4,37.6)); $('sceneB').setAttribute('opacity',bOp);
+  // bougie qui raccourcit
+  const ch=lerp(70,34,seg(t,16,36)); $('candle').setAttribute('y',740-ch); $('candle').setAttribute('height',ch);
+  const fy=740-ch, fl=1+.12*Math.sin(t*17)*Math.sin(t*7.3);
+  $('flame').setAttribute('d',`M800,${fy-4} Q${812},${fy-14} ${800+Math.sin(t*6)*3},${fy-4-30*fl} Q${788},${fy-14} 800,${fy-4}z`);
+  $('wick').setAttribute('x1',800);$('wick').setAttribute('y1',fy);$('wick').setAttribute('x2',800);$('wick').setAttribute('y2',fy-6);
+  $('candleGlow').setAttribute('cy',fy-10); $('candleGlow').setAttribute('r',500*fl);
+  const nSheets=Math.floor(lerp(0,22,clamp((t-17)/(26-17),0,1)));
+  sheets.forEach((s,i)=>s.setAttribute('opacity',i<nSheets?1:0));
+  // Kepler qui écrit / se réjouit
+  const writing=t<26.6;
+  let hB=writing?14+Math.sin(t*2.1)*2:lerp(14,-8,seg(t,26.6,27.6));
+  let aB=-46+(writing?5*Math.sin(t*15):0);
+  aB=lerp(aB,-20,seg(t,26.6,27.6));
+  let bB=0;
+  const joy=seg(t,32.8,33.6);
+  aB=lerp(aB,-160,joy); bB=lerp(bB,150,joy); hB=lerp(hB,-14,joy);
+  const hop=t>33.6&&t<35.2?Math.abs(Math.sin((t-33.6)*Math.PI*1.9))*14:0;
+  pose('B',{x:420,y:GROUND-hop,lean:writing?6:lerp(6,0,seg(t,26.6,27.6)),arm:aB,armB:bB,head:hB,br:Math.sin(t*1.8)*1.2,
+    handF:['pinch','open',joy],handB:['grip','open',Math.max(.35,joy)]});
+  $('B_quill').setAttribute('opacity',1-joy);
+  // parchemin + tableau
+  $('panel').setAttribute('opacity',seg(t,16.4,17.4));
+  rows.forEach((cells,k)=>{const t0=17.6+k*1.45;
+    cells.forEach((c,i)=>{const u=clamp((t-t0-i*.22)/.3,0,1);const f=c.dataset.full;c.textContent=f.slice(0,Math.ceil(u*f.length));});});
+  // graphe
+  const tblFade=seg(t,26.4,27.2); $('tableG').setAttribute('opacity',lerp(1,.18,tblFade));
+  $('plotG').setAttribute('opacity',tblFade);
+  ptEls.forEach((p,k)=>p.setAttribute('opacity',seg(t,27.2+k*.35,27.5+k*.35)));
+  const lu=seg(t,29.4,30.6);
+  const x0=0,x1=lerp(0,4.2,lu);
+  $('fitLine').setAttribute('x1',PX(x0));$('fitLine').setAttribute('y1',PY(1.5*x0+BI));$('fitLine').setAttribute('x2',PX(x1));$('fitLine').setAttribute('y2',PY(x1*1.5+BI));
+  $('bMark').setAttribute('opacity',seg(t,30.4,31));
+  $('slope').setAttribute('opacity',seg(t,30.6,31.2));
+  // formule
+  $('formula').setAttribute('opacity',seg(t,31.6,32.4));
+  $('impl').setAttribute('opacity',seg(t,32.6,33));
+  const bg=seg(t,32.9,33.6);$('big').setAttribute('opacity',bg);
+  $('big').setAttribute('transform',`translate(1410,470) scale(${lerp(.6,1,bg)+Math.sin(clamp((t-33.6)/1,0,1)*Math.PI)*.05}) translate(-1410,-470)`);
+  $('cdef').setAttribute('opacity',seg(t,33.7,34.4));
+  $('sig').setAttribute('opacity',seg(t,34,34.8));
+
+  // ---- C
+  const cOp=seg(t,37,38.2); $('sceneC').setAttribute('opacity',cOp);
+  if(cOp>0){
+    const zu=seg(t,38.2,47.2), S=700*Math.pow(92/700,zu);
+    const sr=clamp(S*.075,20,52); $('sun').setAttribute('r',sr); $('sunGlowC').setAttribute('r',sr*3.2);
+    const year=2.6; // secondes par année terrestre
+    PL.forEach((p,k)=>{
+      let d='';for(let i=0;i<=120;i++){const q=kepPos(p,i/120*2*Math.PI);d+=(i?'L':'M')+(CX+q[0]*S).toFixed(1)+','+(CY+q[1]*S*TILT).toFixed(1);}
+      orbitEls[k].setAttribute('d',d+'z');
+      orbitEls[k].setAttribute('stroke-opacity',k===2?.85:.5);
+      const M=(t/year)/p.T*2*Math.PI+k*1.3;
+      const q=kepPos(p,M), px=CX+q[0]*S, py=CY+q[1]*S*TILT;
+      const pr=clamp(S/700,0,1)*.6+.75; // planètes un peu plus grosses au début
+      planetEls[k].setAttribute('transform',`translate(${px},${py}) scale(${pr})`);
+      labelEls[k].setAttribute('x',px);labelEls[k].setAttribute('y',py-p.r*pr-10);
+    });
+    PL.forEach((p,k)=>{const rx=p.a*S;labelEls[k].setAttribute('opacity',(clamp((rx-120)/60,0,1)*seg(t,39.5,41)).toFixed(2));});
+    $('lawC').setAttribute('opacity',seg(t,39,40.2));
+  }
+}
+window.render=render; render(0);
+</script>
+</body></html>
