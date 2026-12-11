@@ -98,10 +98,28 @@ window.keplerRuff = function(backParent, frontParent, cx, cy, rx = 58, ry = 15){
   const back = mk("g", {}, backParent);
   mk("path", {d: edge(Math.PI, 2 * Math.PI) + `L${cx + rx * 0.97},${cy} L${cx - rx * 0.97},${cy} Z`, fill: "#e9e3d6", stroke: "#d0c7b6", "stroke-width": 1}, back);
   pleats(back, Math.PI, 2 * Math.PI); lace(back, Math.PI, 2 * Math.PI);
-  // neck, rising out of the collar
-  mk("path", {d: `M${cx - 11},${cy + 2} C${cx - 11},${cy - 10} ${cx - 10},${cy - 20} ${cx - 8},${cy - 28} L${cx + 18},${cy - 28} C${cx + 17},${cy - 18} ${cx + 16},${cy - 8} ${cx + 17},${cy + 2} Z`, fill: "#cf9f7c"}, back);
-  mk("path", {d: `M${cx - 11},${cy + 2} C${cx - 11},${cy - 10} ${cx - 10},${cy - 20} ${cx - 8},${cy - 28} L${cx},${cy - 28} L${cx},${cy + 2} Z`, fill: "#b9886a"}, back);
-  mk("path", {d: `M${cx - 8},${cy - 18} L${cx + 18},${cy - 22}`, stroke: "#a87a5c", "stroke-width": 5, opacity: 0.5}, back);
+  // neck, rising out of the collar: tapered, the throat slanting forward under the chin, the nape
+  // going up behind the hair; it runs on under the head so that no gap shows when he looks up.
+  const nid = "kn" + Math.floor(Math.random() * 1e9);
+  const ndefs = mk("defs", {}, back);
+  const ng = mk("linearGradient", {id: nid, x1: 0, y1: 0, x2: 1, y2: 0}, ndefs);
+  [[0, "#a9785a"], [0.35, "#c99a77"], [0.75, "#ddb08d"], [1, "#c79673"]].forEach(([o, c]) => mk("stop", {offset: o, "stop-color": c}, ng));
+  const NECK = `M${cx - 13},${cy + 2} C${cx - 14},${cy - 12} ${cx - 16},${cy - 28} ${cx - 20},${cy - 46} L${cx + 26},${cy - 50} ` +
+               `C${cx + 30},${cy - 36} ${cx + 26},${cy - 26} ${cx + 22},${cy - 18} C${cx + 19},${cy - 12} ${cx + 17},${cy - 6} ${cx + 17},${cy + 2} Z`;
+  mk("path", {d: NECK, fill: `url(#${nid})`}, back);
+  const nc = mk("clipPath", {id: nid + "c"}, ndefs); mk("path", {d: NECK}, nc);
+  const nd = mk("g", {"clip-path": `url(#${nid}c)`}, back);
+  // shadow under the jaw
+  mk("ellipse", {cx: cx + 12, cy: cy - 24, rx: 20, ry: 7, fill: "#8f6248", opacity: 0.45}, nd);
+  // Adam's apple, light on its top
+  mk("path", {d: `M${cx + 22},${cy - 19} C${cx + 25},${cy - 16} ${cx + 24},${cy - 12} ${cx + 20},${cy - 10}`, stroke: "#b0805f", "stroke-width": 1.6, fill: "none"}, nd);
+  mk("path", {d: `M${cx + 21},${cy - 18} C${cx + 23},${cy - 16} ${cx + 23},${cy - 14} ${cx + 21},${cy - 13}`, stroke: "#ecc4a2", "stroke-width": 1.2, fill: "none"}, nd);
+  // tendon from behind the ear down to the front of the collar
+  mk("path", {d: `M${cx - 4},${cy - 40} C${cx + 2},${cy - 26} ${cx + 8},${cy - 12} ${cx + 12},${cy}`, stroke: "#b5866a", "stroke-width": 2.2, fill: "none", opacity: 0.7}, nd);
+  mk("path", {d: `M${cx - 2},${cy - 40} C${cx + 4},${cy - 26} ${cx + 10},${cy - 12} ${cx + 14},${cy}`, stroke: "#e3b996", "stroke-width": 1.2, fill: "none", opacity: 0.6}, nd);
+  // nape in shadow, and the shadow cast by the collar
+  mk("path", {d: `M${cx - 13},${cy + 2} C${cx - 14},${cy - 12} ${cx - 16},${cy - 28} ${cx - 20},${cy - 46} L${cx - 10},${cy - 46} C${cx - 8},${cy - 28} ${cx - 7},${cy - 12} ${cx - 6},${cy + 2} Z`, fill: "#8d5f45", opacity: 0.4}, nd);
+  mk("ellipse", {cx: cx + 2, cy: cy + 1, rx: 18, ry: 4, fill: "#7a523c", opacity: 0.45}, nd);
   // near half: thickness underneath, then the top surface
   const front = mk("g", {}, frontParent);
   mk("path", {d: `M${cx - rx + 3},${cy} A${rx - 3},${ry} 0 0 0 ${cx + rx - 3},${cy} L${cx + rx - 3},${cy + 5} A${rx - 3},${ry} 0 0 1 ${cx - rx + 3},${cy + 5} Z`, fill: "#cdc4b3"}, front);
