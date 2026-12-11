@@ -193,21 +193,34 @@ const TL=330;
 const OBJ=[EP[0]+TL*Math.cos(ANG), EP[1]+TL*Math.sin(ANG)];
 $('year').setAttribute('x',XF-330); $('year').setAttribute('y',720);
 
-function render(t){
+// Extra observation time: from X0 the story pauses for EX seconds while Neper keeps
+// watching the sky with his bare eyes (head and arm follow keyframes); then it resumes.
+const X0=14.5, EX=10;
+function kf(d,K){ if(d<=K[0][0]) return K[0][1]; for(let i=0;i<K.length-1;i++){ const a=K[i],b=K[i+1];
+  if(d<=b[0]){ const u=(d-a[0])/(b[0]-a[0]); return lerp(a[1],b[1],u*u*(3-2*u)); } } return K[K.length-1][1]; }
+const HEAD_X=[[0,-26],[1.5,-23],[3,-12],[5.2,-13],[6.6,-31],[7.8,-20],[9,-28],[10,-26]];
+const ARM_X=[[0,-128],[1.5,-128],[3,-108],[5.2,-108],[6.6,-14],[10,-12]];
+function render(T){
+  const inEx=T>=X0&&T<X0+EX, after=T>=X0+EX, d=T-X0;
+  const t= T<X0? T : (inEx? X0 : T-EX);
   $('fade').setAttribute('opacity', Math.max(1-seg(t,0,2.2), seg(t,28.6,30)));
   for(const s of stars){
     const appear=clamp((t-.3-s.d)/1.2,0,1);
-    s.el.setAttribute('opacity',(appear*s.base*(.72+.28*Math.sin(t*s.w+s.p))).toFixed(3));
+    s.el.setAttribute('opacity',(appear*s.base*(.72+.28*Math.sin(T*s.w+s.p))).toFixed(3));
   }
-  uStars.forEach((c,i)=>c.setAttribute('opacity',clamp((t-1-i*.2)/1,0,1)*(.85+.15*Math.sin(t*2+i))));
-  const cOn=seg(t,11.2,15.2), cOff=1-seg(t,17,18.5);
+  uStars.forEach((c,i)=>c.setAttribute('opacity',clamp((t-1-i*.2)/1,0,1)*(.85+.15*Math.sin(T*2+i))));
+  const cOn=after?1:seg(T,11.2,15.2), cOff=1-seg(t,17,18.5);
   uEls.forEach((l,i)=>{
     const u=clamp(cOn*uEls.length-i,0,1);
     const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1');
     l.setAttribute('x2',lerp(x1,+l.dataset.bx,u));l.setAttribute('y2',lerp(y1,+l.dataset.by,u));
     l.setAttribute('opacity',(u>0?.55:0)*cOff);
   });
-  const sh=(t-13.4)/0.9;
+  const sh2=(d-3.8)/0.8;
+  const sh=inEx? -1 : (t-13.4)/0.9;
+  if(inEx&&sh2>0&&sh2<1){const x=1250+sh2*380,y=60+sh2*120;const tl=Math.min(sh2,.35);
+    const L=$('shootLine');L.setAttribute('x1',x-tl*380);L.setAttribute('y1',y-tl*120);L.setAttribute('x2',x);L.setAttribute('y2',y);
+    L.setAttribute('opacity',Math.sin(sh2*Math.PI));}else
   if(sh>0&&sh<1){const x=1150+sh*420,y=90+sh*170;const tl=Math.min(sh,.35)*1;
     const L=$('shootLine');L.setAttribute('x1',x-tl*420);L.setAttribute('y1',y-tl*170);L.setAttribute('x2',x);L.setAttribute('y2',y);
     L.setAttribute('opacity',Math.sin(sh*Math.PI));}else $('shootLine').setAttribute('opacity',0);
@@ -215,7 +228,7 @@ function render(t){
   const cu=seg(t,2.8,5.8);
   $('castle').setAttribute('opacity',cu);
   $('castle').setAttribute('transform',`translate(0,${(1-cu)*25})`);
-  const flick=.85+.15*Math.sin(t*9)*Math.sin(t*4.3);
+  const flick=.85+.15*Math.sin(T*9)*Math.sin(T*4.3);
   $('litWin').setAttribute('opacity',seg(t,4.5,6)*flick);
   $('windowsGlow').setAttribute('opacity',seg(t,4.5,6)*flick);
 
@@ -227,15 +240,16 @@ function render(t){
   const amp=walking?Math.min(1,(10.4-t)/0.6):0;
   const swing=Math.sin(ph)*24*amp;
   const bob=Math.abs(Math.sin(ph))*5*amp;
-  const breath=Math.sin(t*1.8)*1.5*(walking?0:1);
+  const breath=Math.sin(T*1.8)*1.5*(walking?0:1);
   let head=lerp(0,-26,seg(t,10.6,12.2));
   head=lerp(head,-6,seg(t,15.6,16.8));
   head=lerp(head,PF.head,seg(t,18.6,20.6));
   head+=Math.sin(t*1.3)*1.2*seg(t,11,12);
   let arm=-swing*0.8;
-  arm=lerp(arm,-128,seg(t,12.2,13.3));
+  arm=lerp(arm,after?-12:-128,seg(t,12.2,13.3));
   arm=lerp(arm,-8,seg(t,14.6,15.8));
   arm=lerp(arm,-138,seg(t,18.8,20.6));
+  if(inEx){ head=kf(d,HEAD_X)+Math.sin(T*1.1)*1.5; arm=kf(d,ARM_X); }
   const armB=swing*0.8;
   const lean=lerp(0,PF.lean,seg(t,18.6,20.6)) + (walking?2:0);
   $('napier').setAttribute('transform',`translate(${x},${GROUND-bob}) rotate(${lean})`);

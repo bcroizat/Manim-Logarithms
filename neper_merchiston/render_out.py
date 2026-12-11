@@ -1,6 +1,6 @@
 import subprocess, os
 from playwright.sync_api import sync_playwright
-D=os.path.dirname(os.path.abspath(__file__)); FPS=30; N=30*FPS
+D=os.path.dirname(os.path.abspath(__file__)); FPS=30; N=40*FPS
 tmp=f'{D}/scene_ext.tmp.mp4'
 ff=subprocess.Popen(['ffmpeg','-loglevel','error','-y','-f','image2pipe','-framerate',str(FPS),'-c:v','mjpeg','-i','-','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-r',str(FPS),tmp],stdin=subprocess.PIPE)
 with sync_playwright() as p:
