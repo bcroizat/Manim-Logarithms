@@ -14,7 +14,7 @@ const SKIN = "#ecc9a6", SKIN_SH = "#d2a17c", HAIR = "#1e1712";
 const HAIR_HI = ["#3a2d23", "#4a3a2e", "#2c221b", "#5a4838"];
 const BEARD = ["#1c1511", "#2a2019", "#3b2e24", "#4a3a2c", "#140f0c"];
 
-window.keplerHead = function(parent, cx, cy){
+window.keplerHead = function(parent, cx, cy, frontParent){
   const id = "kh" + (uid++), T = `translate(${cx},${cy})`;
   const defs = mk("defs", {}, parent);
   const gs = mk("radialGradient", {id: id + "sk", cx: 0.62, cy: 0.4, r: 0.72}, defs);
@@ -59,11 +59,12 @@ window.keplerHead = function(parent, cx, cy){
   // mouth
   mk("path", {d: "M37,31 Q41,32 45,30", stroke: "#8a4a3a", "stroke-width": 1.6, fill: "none", "stroke-linecap": "round"}, g);
 
+  const fg = mk("g", {transform: T}, frontParent || parent);
   // pointed goatee on the chin, with a short beard along the jaw
   const GOATEE = "M46,31 C47,38 46,46 42,54 C39,61 36,67 33,72 C30,64 24,54 16,46 C8,42 0,36 -4,28 C2,34 10,38 20,40 C30,41 38,37 46,31 Z";
   const gc = mk("clipPath", {id: id + "bc"}, defs); mk("path", {d: GOATEE}, gc);
-  mk("path", {d: GOATEE, fill: "#231a14"}, g);
-  const bs = mk("g", {"clip-path": `url(#${id}bc)`, fill: "none", "stroke-linecap": "round"}, g);
+  mk("path", {d: GOATEE, fill: "#231a14"}, fg);
+  const bs = mk("g", {"clip-path": `url(#${id}bc)`, fill: "none", "stroke-linecap": "round"}, fg);
   const rb = rng(71);
   for (let i = 0; i < 120; i++){
     const u = rb();
@@ -73,32 +74,42 @@ window.keplerHead = function(parent, cx, cy){
                 stroke: BEARD[Math.floor(rb() * BEARD.length)], "stroke-width": (0.5 + rb() * 0.9).toFixed(2), opacity: (0.5 + rb() * 0.5).toFixed(2)}, bs);
   }
   // thin moustache, sweeping back and turning up at the tip
-  mk("path", {d: "M47,23 C50,24 50,28 47,29 C42,30 37,29 33,27 C31,26 30,24 31,21 C33,24 36,25 40,25 C43,25 45,24 47,23 Z", fill: "#1b140f"}, g);
-  return {g, skin, nose, ear};
+  mk("path", {d: "M47,23 C50,24 50,28 47,29 C42,30 37,29 33,27 C31,26 30,24 31,21 C33,24 36,25 40,25 C43,25 45,24 47,23 Z", fill: "#1b140f"}, fg);
+  return {g, fg, skin, nose, ear};
 };
 
-// Wide ruff with lace points, seen from the side, centred on (cx,cy).
-window.keplerRuff = function(parent, cx, cy, rx = 58, ry = 15){
-  const g = mk("g", {}, parent);
-  mk("ellipse", {cx, cy: cy + 5, rx: rx - 3, ry, fill: "#cdc4b3"}, g);
-  let d = "";
+// Wide ruff with lace points, seen from the side and a little from above, centred on (cx,cy).
+// Drawn in two halves so that the neck and head hide what they should:
+//   back  = far half of the collar (top of the ellipse), drawn before the neck and head;
+//   front = near half (bottom of the ellipse) with its thickness, drawn after the neck, under the beard.
+// A short neck is drawn between them.
+window.keplerRuff = function(backParent, frontParent, cx, cy, rx = 58, ry = 15){
   const n = 44;
-  for (let i = 0; i <= n; i++){
-    const a = (i / n) * Math.PI * 2, k = i % 2 ? 1.08 : 0.97;
-    d += (i ? "L" : "M") + (cx + Math.cos(a) * rx * k).toFixed(1) + "," + (cy + Math.sin(a) * ry * k).toFixed(1);
-  }
-  mk("path", {d: d + "Z", fill: "#f7f3ea", stroke: "#d8cfbf", "stroke-width": 1}, g);
-  for (let i = 0; i < 24; i++){
-    const a = (i / 24) * Math.PI * 2;
-    mk("path", {d: `M${(cx + Math.cos(a) * rx * 0.5).toFixed(1)},${(cy + Math.sin(a) * ry * 0.5).toFixed(1)} L${(cx + Math.cos(a) * rx * 0.95).toFixed(1)},${(cy + Math.sin(a) * ry * 0.95).toFixed(1)}`,
-                stroke: "#dcd3c3", "stroke-width": 1.1}, g);
-  }
-  // lace: small open dots near the edge
-  for (let i = 0; i < 30; i++){
-    const a = (i / 30) * Math.PI * 2;
-    mk("circle", {cx: (cx + Math.cos(a) * rx * 0.86).toFixed(1), cy: (cy + Math.sin(a) * ry * 0.86).toFixed(1), r: 1.3, fill: "none", stroke: "#c9bfae", "stroke-width": 0.7}, g);
-  }
-  mk("ellipse", {cx: cx - 2, cy: cy - 1, rx: rx * 0.4, ry: ry * 0.42, fill: "#d9d0c0"}, g);
-  return g;
+  const edge = (a0, a1) => { let d = "";
+    for (let i = 0; i <= n / 2; i++){ const a = a0 + (a1 - a0) * i / (n / 2), k = i % 2 ? 1.08 : 0.97;
+      d += (i ? "L" : "M") + (cx + Math.cos(a) * rx * k).toFixed(1) + "," + (cy + Math.sin(a) * ry * k).toFixed(1); }
+    return d; };
+  const pleats = (g, a0, a1) => { for (let i = 0; i <= 12; i++){ const a = a0 + (a1 - a0) * i / 12;
+    mk("path", {d: `M${(cx + Math.cos(a) * rx * 0.42).toFixed(1)},${(cy + Math.sin(a) * ry * 0.42).toFixed(1)} L${(cx + Math.cos(a) * rx * 0.95).toFixed(1)},${(cy + Math.sin(a) * ry * 0.95).toFixed(1)}`,
+                stroke: "#dcd3c3", "stroke-width": 1.1}, g); } };
+  const lace = (g, a0, a1) => { for (let i = 0; i <= 15; i++){ const a = a0 + (a1 - a0) * i / 15;
+    mk("circle", {cx: (cx + Math.cos(a) * rx * 0.86).toFixed(1), cy: (cy + Math.sin(a) * ry * 0.86).toFixed(1), r: 1.3, fill: "none", stroke: "#c9bfae", "stroke-width": 0.7}, g); } };
+  // far half: from the back (angle pi) over the top to the front (2 pi); slightly shaded, it is in the shadow of the head
+  const back = mk("g", {}, backParent);
+  mk("path", {d: edge(Math.PI, 2 * Math.PI) + `L${cx + rx * 0.97},${cy} L${cx - rx * 0.97},${cy} Z`, fill: "#e9e3d6", stroke: "#d0c7b6", "stroke-width": 1}, back);
+  pleats(back, Math.PI, 2 * Math.PI); lace(back, Math.PI, 2 * Math.PI);
+  // neck, rising out of the collar
+  mk("path", {d: `M${cx - 11},${cy + 2} C${cx - 11},${cy - 10} ${cx - 10},${cy - 20} ${cx - 8},${cy - 28} L${cx + 18},${cy - 28} C${cx + 17},${cy - 18} ${cx + 16},${cy - 8} ${cx + 17},${cy + 2} Z`, fill: "#cf9f7c"}, back);
+  mk("path", {d: `M${cx - 11},${cy + 2} C${cx - 11},${cy - 10} ${cx - 10},${cy - 20} ${cx - 8},${cy - 28} L${cx},${cy - 28} L${cx},${cy + 2} Z`, fill: "#b9886a"}, back);
+  mk("path", {d: `M${cx - 8},${cy - 18} L${cx + 18},${cy - 22}`, stroke: "#a87a5c", "stroke-width": 5, opacity: 0.5}, back);
+  // near half: thickness underneath, then the top surface
+  const front = mk("g", {}, frontParent);
+  mk("path", {d: `M${cx - rx + 3},${cy} A${rx - 3},${ry} 0 0 0 ${cx + rx - 3},${cy} L${cx + rx - 3},${cy + 5} A${rx - 3},${ry} 0 0 1 ${cx - rx + 3},${cy + 5} Z`, fill: "#cdc4b3"}, front);
+  mk("path", {d: `M${cx - rx + 3},${cy + 5} A${rx - 3},${ry} 0 0 0 ${cx + rx - 3},${cy + 5} L${cx + rx - 3},${cy} A${rx - 3},${ry} 0 0 1 ${cx - rx + 3},${cy} Z`, fill: "#cdc4b3"}, front);
+  mk("path", {d: edge(0, Math.PI) + `L${cx - rx * 0.97},${cy} L${cx + rx * 0.97},${cy} Z`, fill: "#f7f3ea", stroke: "#d8cfbf", "stroke-width": 1}, front);
+  pleats(front, 0, Math.PI); lace(front, 0, Math.PI);
+  // shadow of the neck on the collar
+  mk("ellipse", {cx: cx + 3, cy: cy + 2, rx: 20, ry: 4, fill: "#b8ad9a", opacity: 0.45}, front);
+  return {back, front};
 };
 })();

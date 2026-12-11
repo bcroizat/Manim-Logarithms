@@ -168,11 +168,13 @@ function kepler(p){return `
  ${[-188,-174,-160,-146,-132,-118,-104,-90].map((y,i)=>`<circle cx="${22+i*1.6}" cy="${y}" r="2.6" fill="#8f7a4e"/>`).join("")}
  <g id="${p}_armF"><path d="M-12,0 L12,0 L15,72 L-8,76z" fill="#222129"/><path d="M-8,0 Q-10,36 -6,72" stroke="#2e2c35" stroke-width="2" fill="none"/><path d="M-8,69 L16,66 L17,76 L14,80 L10,76 L6,81 L2,77 L-2,82 L-6,77 L-8,78z" fill="#f2ede1"/><g id="${p}_handF" transform="translate(4,75) rotate(88) scale(.62)"></g><line id="${p}_quill" x1="9" y1="87" x2="44" y2="42" stroke="#f4efe2" stroke-width="3" opacity="0"/></g>
  <g id="${p}_ruff"></g>
- <g id="${p}_head"></g>`;}
+ <g id="${p}_head"></g>
+ <g id="${p}_ruffF"></g>
+ <g id="${p}_headF"></g>`;}
 $('kA').innerHTML=`<g id="A">${kepler('A')}</g>`;
 $('kB').innerHTML=`<g id="B">${kepler('B')}</g>`;
 const HANDS={};
-['A','B'].forEach(p=>{ keplerRuff($(p+'_ruff'),2,-206,58,15); keplerHead($(p+'_head'),4,-262);
+['A','B'].forEach(p=>{ keplerRuff($(p+'_ruff'),$(p+'_ruffF'),2,-206,58,15); keplerHead($(p+'_head'),4,-262,$(p+'_headF'));
   HANDS[p]={F:napierHand($(p+'_handF')),B:napierHand($(p+'_handB'),'#d9b088')}; });
 function pose(p,o){
   $(p).setAttribute('transform',`translate(${o.x},${o.y}) rotate(${o.lean||0})`);
@@ -181,7 +183,8 @@ function pose(p,o){
   $(p+'_armF').setAttribute('transform',`translate(6,-192) rotate(${o.arm||0})`);
   $(p+'_armB').setAttribute('transform',`translate(-14,-192) rotate(${o.armB||0})`);
   $(p+'_head').setAttribute('transform',`translate(0,${o.br||0}) rotate(${o.head||0},0,-212)`);
-  $(p+'_ruff').setAttribute('transform',`translate(0,${(o.br||0)*.6})`);
+  $(p+'_headF').setAttribute('transform',`translate(0,${o.br||0}) rotate(${o.head||0},0,-212)`);
+  $(p+'_ruff').setAttribute('transform',`translate(0,${(o.br||0)*.6})`); $(p+'_ruffF').setAttribute('transform',`translate(0,${(o.br||0)*.6})`);
   HANDS[p].F.set(...(o.handF||['grip','open',.35])); HANDS[p].B.set(...(o.handB||['grip','open',.35]));
 }
 
